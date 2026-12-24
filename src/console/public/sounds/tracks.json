@@ -1,0 +1,4 @@
+{
+  "_note": "把 .mp3 / .ogg / .wav 放进本目录并登记到 tracks 数组即可无缝循环播放；使用已有 id (rain / sea / warm) 会替换内置合成音轨，新 id 会自动追加到声音盒。示例：{ \"id\": \"tea\", \"name\": \"茶水间\", \"icon\": \"cup\", \"src\": \"/sounds/tea.ogg\" }",
+  "tracks": []
+}

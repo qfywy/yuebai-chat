@@ -1,0 +1,242 @@
+/* ── 桌角声音盒：独立轻量样式，自动适配 chat.html 四时段窗景变量 ── */
+
+.sb-btn{
+  position:relative;
+  width:28px;height:28px;border-radius:8px;flex:0 0 28px;
+  display:inline-flex;align-items:center;justify-content:center;
+  color:var(--muted);background:transparent;border:0;cursor:pointer;
+  margin-left:6px;
+  transition:background .16s ease,color .18s ease,transform .2s cubic-bezier(.34,1.56,.64,1);
+}
+.sb-btn:hover{
+  background:rgba(140,126,116,.12);
+  color:var(--text);
+}
+.sb-btn:hover svg{transform:rotate(-5deg) scale(1.06)}
+.sb-btn:active svg{transform:rotate(2deg) scale(.94)}
+.sb-btn svg{
+  width:17px;height:17px;display:block;
+  fill:none;stroke:currentColor;stroke-width:1.65;
+  stroke-linecap:round;stroke-linejoin:round;
+  transition:transform .2s cubic-bezier(.34,1.56,.64,1);
+}
+.sb-btn .sb-wave-1,.sb-btn .sb-wave-2{
+  opacity:.32;transition:opacity .25s ease;
+}
+.sb-btn.is-playing{
+  color:var(--whale);
+  background:rgba(91,137,181,.12);
+}
+.sb-btn.is-playing .sb-wave-1{
+  opacity:.95;animation:sbWave 2.4s ease-in-out infinite;
+}
+.sb-btn.is-playing .sb-wave-2{
+  opacity:.72;animation:sbWave 2.4s ease-in-out .45s infinite;
+}
+.sb-btn.is-open{
+  background:rgba(91,137,181,.15);
+  color:var(--text);
+}
+.sb-btn.is-open.is-playing{color:var(--whale)}
+
+/* 外面下雨时的极轻雨滴提示点 */
+.sb-btn .sb-rain-dot{
+  position:absolute;right:4px;top:4px;
+  width:6px;height:6px;border-radius:50%;
+  background:var(--whale);
+  box-shadow:0 0 0 2px var(--title-bg);
+  pointer-events:none;
+}
+.sb-btn .sb-rain-dot[hidden]{display:none}
+.sb-btn.is-playing .sb-rain-dot{display:none}
+
+@keyframes sbWave{
+  0%,100%{opacity:.45}
+  50%{opacity:1}
+}
+body.is-hidden .sb-btn.is-playing .sb-wave-1,
+body.is-hidden .sb-btn.is-playing .sb-wave-2{
+  animation-play-state:paused!important;
+}
+body.is-compact .sb-btn{
+  width:24px;height:24px;flex:0 0 24px;margin-left:0;
+}
+body.is-compact .sb-btn svg{width:15px;height:15px}
+
+/* ── 悬浮声音盒小卡片（挂在 body，避免被顶栏裁剪或触发拖动） ── */
+.sb-pop{
+  position:fixed;z-index:80;
+  width:274px;max-width:calc(100vw - 20px);
+  padding:13px 14px 12px;
+  border-radius:16px;
+  background:var(--card-bg,rgba(255,252,248,.96));
+  border:1px solid var(--line);
+  box-shadow:0 12px 32px rgba(32,44,58,.14),0 2px 6px rgba(32,44,58,.05);
+  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  color:var(--text);
+  font-size:13px;line-height:1.45;
+  user-select:none;
+  opacity:0;transform:translateY(-6px) scale(.98);
+  transition:opacity .18s ease,transform .2s cubic-bezier(.22,.85,.32,1);
+}
+.sb-pop.show{opacity:1;transform:translateY(0) scale(1)}
+.sb-pop[hidden]{display:none}
+
+.sb-head{
+  display:flex;align-items:center;gap:8px;
+  margin-bottom:9px;
+}
+.sb-title{
+  display:flex;align-items:center;gap:6px;
+  font-size:13.5px;font-weight:600;color:var(--text);
+  letter-spacing:.3px;
+}
+.sb-title svg{
+  width:15px;height:15px;color:var(--whale);flex:none;
+  fill:none;stroke:currentColor;stroke-width:1.65;
+  stroke-linecap:round;stroke-linejoin:round;
+}
+.sb-toggle{
+  margin-left:auto;
+  display:inline-flex;align-items:center;gap:5px;
+  padding:4px 11px;border-radius:999px;
+  font-size:12px;font-weight:500;
+  background:rgba(140,126,116,.11);
+  color:var(--muted);
+  border:1px solid var(--line);
+  transition:background .16s,color .16s,border-color .16s,transform .12s;
+}
+.sb-toggle:hover{color:var(--text);border-color:rgba(91,137,181,.38)}
+.sb-toggle:active{transform:scale(.96)}
+.sb-toggle.on{
+  background:var(--whale);color:#fff;border-color:transparent;
+  box-shadow:0 2px 8px rgba(91,137,181,.26);
+}
+.sb-toggle svg{
+  width:11px;height:11px;display:block;fill:currentColor;stroke:none;
+}
+
+/* 窗外天气/光色联动小条 */
+.sb-scene{
+  display:flex;align-items:center;justify-content:space-between;gap:8px;
+  padding:6px 9px;margin-bottom:10px;border-radius:10px;
+  background:rgba(91,137,181,.07);
+  border:1px solid rgba(91,137,181,.14);
+  font-size:11.5px;color:var(--muted);
+}
+.sb-scene.is-rain{
+  background:rgba(91,137,181,.13);
+  border-color:rgba(91,137,181,.28);
+  color:var(--text);
+}
+.sb-scene-txt{
+  min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+}
+.sb-scene-act{
+  flex:none;padding:2px 8px;border-radius:999px;
+  font-size:11px;font-weight:500;
+  color:var(--whale);background:rgba(91,137,181,.12);
+  border:1px solid rgba(91,137,181,.24);
+  transition:background .15s,color .15s;
+}
+.sb-scene-act:hover{background:var(--whale);color:#fff}
+
+/* 音轨列表 */
+.sb-tracks{
+  display:flex;flex-direction:column;gap:8px;
+}
+.sb-track{
+  display:flex;flex-direction:column;gap:5px;
+  padding:7px 9px 8px;border-radius:11px;
+  background:rgba(140,126,116,.055);
+  border:1px solid transparent;
+  transition:border-color .16s,background .16s;
+}
+.sb-track.active{
+  border-color:rgba(91,137,181,.22);
+  background:rgba(91,137,181,.065);
+}
+.sb-track-top{
+  display:flex;align-items:center;gap:6px;
+}
+.sb-track-ic{
+  width:15px;height:15px;flex:none;color:var(--muted);
+  display:inline-flex;align-items:center;justify-content:center;
+}
+.sb-track.active .sb-track-ic{color:var(--whale)}
+.sb-track-ic svg{
+  width:15px;height:15px;display:block;
+  fill:none;stroke:currentColor;stroke-width:1.65;
+  stroke-linecap:round;stroke-linejoin:round;
+}
+.sb-track-name{
+  font-size:12.5px;font-weight:500;color:var(--text);
+}
+.sb-track-badge{
+  font-size:10.5px;padding:1px 6px;border-radius:999px;
+  color:var(--whale);background:rgba(91,137,181,.13);
+}
+.sb-track-val{
+  margin-left:auto;font-size:11px;color:var(--muted-soft);
+  font-variant-numeric:tabular-nums;min-width:28px;text-align:right;
+}
+
+/* 轻盈滑块 */
+.sb-slider{
+  -webkit-appearance:none;appearance:none;
+  width:100%;height:4px;border-radius:999px;outline:none;cursor:pointer;
+  background:linear-gradient(
+    to right,
+    var(--whale) 0%,
+    var(--whale) var(--pct, 0%),
+    rgba(140,126,116,.22) var(--pct, 0%),
+    rgba(140,126,116,.22) 100%
+  );
+}
+.sb-slider::-webkit-slider-thumb{
+  -webkit-appearance:none;appearance:none;
+  width:13px;height:13px;border-radius:50%;
+  background:var(--card-bg,#fff);
+  border:2px solid var(--whale);
+  box-shadow:0 1px 4px rgba(32,44,58,.18);
+  transition:transform .14s ease,border-color .14s ease;
+}
+.sb-slider::-webkit-slider-thumb:hover{transform:scale(1.14)}
+.sb-slider::-moz-range-thumb{
+  width:13px;height:13px;border-radius:50%;
+  background:var(--card-bg,#fff);
+  border:2px solid var(--whale);
+  box-shadow:0 1px 4px rgba(32,44,58,.18);
+}
+
+/* 底部定时渐弱与小说明 */
+.sb-foot{
+  display:flex;align-items:center;justify-content:space-between;gap:6px;
+  margin-top:10px;padding-top:9px;
+  border-top:1px solid var(--line);
+}
+.sb-timers{display:flex;align-items:center;gap:4px}
+.sb-tm{
+  padding:2px 7px;border-radius:7px;
+  font-size:11px;color:var(--muted);
+  background:transparent;border:1px solid transparent;
+  transition:background .14s,color .14s,border-color .14s;
+}
+.sb-tm:hover{color:var(--text);background:rgba(140,126,116,.10)}
+.sb-tm.on{
+  color:var(--accent);
+  background:rgba(229,141,101,.13);
+  border-color:rgba(229,141,101,.28);
+  font-weight:500;
+}
+.sb-left{
+  font-size:11px;color:var(--muted-soft);
+  font-variant-numeric:tabular-nums;
+  white-space:nowrap;
+}
+
+@media (prefers-reduced-motion: reduce){
+  .sb-btn.is-playing .sb-wave-1,
+  .sb-btn.is-playing .sb-wave-2{animation:none}
+  .sb-pop{transition:none}
+}

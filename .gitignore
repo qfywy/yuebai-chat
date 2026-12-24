@@ -1,0 +1,47 @@
+# ——— 本地配置：里面是 gateway token、QQ 号、OneBot token
+config.json
+config.json.bak-*
+*.bak-*
+.env
+.env.*
+*.pem
+*.key
+
+# ——— 运行时数据：完整聊天记录、账本、会话映射、窗口历史
+state/
+*.log
+
+# ——— 人格：角色卡是私人的，仓库只放 examples/roles 下的模板
+# 只忽略项目根目录的 /roles/，不能写成 roles/（否则 examples/roles/ 也会被忽略，新人 clone 下来没有模板）
+/roles/
+
+# ——— 表情素材：体积大、来源杂，且不一定有权再分发
+assets/stickers-orig/
+assets/stickers/*
+!assets/stickers/.gitkeep
+# 旧的个人表情索引（含 QQ 号与使用记录），不随仓库发布
+assets/stickers.json
+
+# ——— 打包产物与依赖
+dist/
+node_modules/
+*.zip
+
+# ——— 内部文档（设计取舍、待办），不进公开仓库
+docs/design.md
+docs/overview.md
+TODO.md
+
+# ——— 临时脚本
+tmp-*.mjs
+
+# ——— 插件自己的运行数据：记忆库里是私人对话提炼出来的东西，绝不进仓库
+# （插件代码本身要提交；data/ 下的库、交接单、开关表都不提交）
+plugins/*/data/store/
+plugins/*/data/*.json
+# SQLite 记忆库/笔记库本体与 WAL 文件：绝不进公开仓库（词表 zh-dict.txt 等代码资源不受影响）
+plugins/*/data/*.db
+plugins/*/data/*.db-shm
+plugins/*/data/*.db-wal
+plugins/*/data/*.sqlite
+plugins/*/data/*.sqlite3

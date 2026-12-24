@@ -1,0 +1,170 @@
+{
+  "id": "memory-v2",
+  "name": "记忆 v2（SQLite + 增量整理）",
+  "version": "0.1.0",
+  "description": "极省 token 的第二代记忆插件：原生 SQLite + FTS5 本地检索，后台用 dsh flash 增量整理，首轮静动分离护缓存，预留群聊 scope/entity 字段。",
+  "order": 10,
+  "enabled": true,
+  "everyTurn": true,
+  "friendSelectable": true,
+  "friendDefault": true,
+  "hooks": [
+    "beforePrompt",
+    "afterTurn",
+    "shouldRotate",
+    "onRotate"
+  ],
+  "entry": "./index.mjs",
+  "panel": "public/panel.js",
+  "settings": {
+    "defaults": {
+      "residentMax": 10,
+      "residentChars": 420,
+      "itemMaxChars": 160,
+      "openLoopsMax": 5,
+      "openLoopsChars": 200,
+      "residentRefreshEveryWakes": 5,
+      "recallMaxItems": 3,
+      "recallMaxChars": 220,
+      "recallThreshold": 0.38,
+      "recallCooldownRounds": 3,
+      "recallCooldownPenalty": 0.3,
+      "recallDirtyPenalty": 0.1,
+      "handoffShowMax": 1,
+      "handoffMaxMessages": 3,
+      "handoffDigestDays": 3,
+      "rotateAtTokens": 300000,
+      "rotateIdleMs": 600000,
+      "digestIdleMs": 2700000,
+      "digestMinChars": 600,
+      "digestMaxChars": 6000,
+      "digestCooldownMs": 7200000,
+      "digestIgnorePeak": false,
+      "eventMax": 100
+    },
+    "groups": [
+      {
+        "title": "常驻与悬念注入（护缓存 + 防遗忘）",
+        "hint": "新会话首轮必带；同会话跨天、常驻变动、或每满 N 次唤醒重垫一次（0=仅首轮，1=每次唤醒）。",
+        "keys": [
+          "residentMax",
+          "residentChars",
+          "itemMaxChars",
+          "openLoopsMax",
+          "openLoopsChars",
+          "residentRefreshEveryWakes"
+        ]
+      },
+      {
+        "title": "按需召回（唤醒轮）",
+        "hint": "纯本地 SQLite FTS5 + 稀有度检索，闲聊 0 注入，命中才附极短旧事。",
+        "keys": [
+          "recallMaxItems",
+          "recallMaxChars",
+          "recallThreshold",
+          "recallCooldownRounds",
+          "recallCooldownPenalty",
+          "recallDirtyPenalty"
+        ]
+      },
+      {
+        "title": "后台增量整理（DSH Flash）",
+        "hint": "按有效字数 + 真正安静 + 冷却防抖触发，适配多而短的聊天；默认避开 DSH 高峰期（工作日 9-12 / 14-18 点）。",
+        "keys": [
+          "digestIdleMs",
+          "digestMinChars",
+          "digestMaxChars",
+          "digestCooldownMs",
+          "digestIgnorePeak",
+          "eventMax"
+        ]
+      },
+      {
+        "title": "交接与轮转",
+        "hint": "保留 300k 长会话体验；轮转时零阻塞拼交接包。",
+        "keys": [
+          "handoffShowMax",
+          "handoffMaxMessages",
+          "handoffDigestDays",
+          "rotateAtTokens",
+          "rotateIdleMs"
+        ]
+      }
+    ],
+    "fields": {
+      "residentMax": {
+        "label": "常驻条数"
+      },
+      "residentChars": {
+        "label": "常驻合计字数"
+      },
+      "itemMaxChars": {
+        "label": "单条字数上限"
+      },
+      "openLoopsMax": {
+        "label": "悬着的事条数"
+      },
+      "openLoopsChars": {
+        "label": "悬着的事字数"
+      },
+      "residentRefreshEveryWakes": {
+        "label": "每几次唤醒重垫常驻"
+      },
+      "recallMaxItems": {
+        "label": "召回条数"
+      },
+      "recallMaxChars": {
+        "label": "召回合计字数"
+      },
+      "recallThreshold": {
+        "label": "召回门槛",
+        "step": 0.05
+      },
+      "recallCooldownRounds": {
+        "label": "冷却轮数"
+      },
+      "recallCooldownPenalty": {
+        "label": "冷却降权",
+        "step": 0.05
+      },
+      "recallDirtyPenalty": {
+        "label": "重复降权",
+        "step": 0.05
+      },
+      "digestIdleMs": {
+        "label": "整理前安静时长（毫秒）"
+      },
+      "digestMinChars": {
+        "label": "闲时触发最少字数"
+      },
+      "digestMaxChars": {
+        "label": "长聊兜底字数上限"
+      },
+      "digestCooldownMs": {
+        "label": "两次整理最短间隔（毫秒）"
+      },
+      "digestIgnorePeak": {
+        "label": "忽略 DSH 高峰期（开=高峰期也整理）",
+        "type": "bool"
+      },
+      "eventMax": {
+        "label": "事件库上限（超额自动归档）"
+      },
+      "handoffShowMax": {
+        "label": "交接给几次"
+      },
+      "handoffMaxMessages": {
+        "label": "交接现场条数"
+      },
+      "handoffDigestDays": {
+        "label": "交接带几天摘要"
+      },
+      "rotateAtTokens": {
+        "label": "换段的 token 线"
+      },
+      "rotateIdleMs": {
+        "label": "至少要安静多久（毫秒）"
+      }
+    }
+  }
+}

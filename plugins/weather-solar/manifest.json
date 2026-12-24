@@ -1,0 +1,51 @@
+{
+  "id": "weather-solar",
+  "name": "窗外天气与节气",
+  "version": "1.0.0",
+  "description": "后台低频缓存本地真实天气（Open-Meteo 免 Key）与二十四节气；在首轮、跨日或天气明显变化时附一行极轻窗景实况，零工具消耗、不拖慢回复。",
+  "entry": "index.mjs",
+  "hooks": [
+    "beforePrompt"
+  ],
+  "enabled": true,
+  "friendSelectable": true,
+  "friendDefault": false,
+  "panel": "public/panel.js",
+  "settings": {
+    "defaults": {
+      "city": "",
+      "refreshHours": 3,
+      "injectHours": 6,
+      "showSolarTerm": true
+    },
+    "groups": [
+      {
+        "title": "城市与刷新节奏",
+        "hint": "天气数据来自免 Key 的 Open-Meteo，只在后台定时缓存，从不阻塞回复。留空城市名时仍会按北京时间提供二十四节气提示。",
+        "keys": [
+          "city",
+          "refreshHours",
+          "injectHours",
+          "showSolarTerm"
+        ]
+      }
+    ],
+    "fields": {
+      "city": {
+        "label": "所在城市（中英文均可，自己填）",
+        "type": "text",
+        "placeholder": "留空仅启用节气；如 成都 / 北京 / Shanghai"
+      },
+      "refreshHours": {
+        "label": "后台拉取天气间隔（小时）"
+      },
+      "injectHours": {
+        "label": "同日唤醒重垫间隔（小时）"
+      },
+      "showSolarTerm": {
+        "label": "节气当天与前一天顺带提示二十四节气",
+        "type": "bool"
+      }
+    }
+  }
+}

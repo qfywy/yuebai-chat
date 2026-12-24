@@ -1,0 +1,161 @@
+{
+  "adapter": "webchat",
+  "agent": "dsh",
+  "policy": "default",
+  "sendMode": "mcp",
+  "gateway": {
+    "host": "127.0.0.1",
+    "port": 4101,
+    "token": "",
+    "timeoutMs": 60000
+  },
+  "allow": {
+    "webchat": {
+      "private": [
+        "owner"
+      ],
+      "groups": []
+    },
+    "onebot11": {
+      "private": [],
+      "groups": []
+    }
+  },
+  "allowAllWhenEmpty": false,
+  "pricing": {
+    "currency": "CNY",
+    "symbol": "¥",
+    "unit": 1000000,
+    "peakMultiplier": 2,
+    "peakWindows": [
+      [
+        9,
+        12
+      ],
+      [
+        14,
+        18
+      ]
+    ],
+    "peakWeekdays": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "models": {
+      "deepseek-flash": {
+        "label": "DeepSeek V4.1 Flash",
+        "off": {
+          "cacheHit": 0.02,
+          "cacheMiss": 1,
+          "cacheWrite": 1,
+          "output": 4
+        }
+      },
+      "deepseek-pro": {
+        "label": "DeepSeek V4 Pro",
+        "off": {
+          "cacheHit": 0.15,
+          "cacheMiss": 4.5,
+          "cacheWrite": 4.5,
+          "output": 13.5
+        }
+      }
+    },
+    "fallbackModel": "deepseek-flash"
+  },
+  "behavior": {
+    "aggregateMs": 8000,
+    "aggregateMaxMs": 30000,
+    "maxChars": 600,
+    "maxParts": 8,
+    "maxBatchChars": 1200,
+    "turnLeaseMs": 900000,
+    "policyHookTimeoutMs": 3000,
+    "askOnceMaxPerHour": 2,
+    "turnLog": "state/turns.jsonl",
+    "routerStore": "state/router.json"
+  },
+  "policies": {
+    "default": {
+      "wake": {
+        "hintAfterMs": 900000,
+        "hintTemplate": "",
+        "resident": "",
+        "proactive": {
+          "enabled": false,
+          "idleMinMs": 3600000,
+          "idleMaxMs": 4800000,
+          "chance": 0.3,
+          "prompt": ""
+        }
+      }
+    }
+  },
+  "adapters": {
+    "echo": {},
+    "onebot11": {
+      "wsUrl": "ws://127.0.0.1:3001",
+      "httpUrl": "http://127.0.0.1:3000",
+      "wsToken": "",
+      "httpToken": "",
+      "selfId": 0,
+      "dryRun": true,
+      "enableGroup": false,
+      "privateDelayMs": [
+        1500,
+        3500
+      ],
+      "groupDelayMs": [
+        2000,
+        4000
+      ]
+    },
+    "webchat": {
+      "host": "127.0.0.1",
+      "port": 4103,
+      "platform": "webchat",
+      "conversationId": "owner",
+      "senderId": "local",
+      "senderName": "我",
+      "historyFile": "state/webchat-history.jsonl"
+    }
+  },
+  "agents": {
+    "echo": {},
+    "dsh": {
+      "baseUrl": "http://127.0.0.1:50431",
+      "portCache": "state/dsh-port.json",
+      "authToken": "",
+      "agentPreset": "yuebai-chat",
+      "model": "deepseek-flash",
+      "sessionCwd": "state/agents",
+      "sessionsFile": "state/dsh-sessions.json",
+      "requestTimeoutMs": 30000,
+      "turnTimeoutMs": 300000,
+      "reuseProtocolLayer": "src/vendor/dsh-client.js"
+    },
+    "openai": {
+      "baseUrl": "https://api.openai.com/v1",
+      "apiKey": "",
+      "model": "gpt-4o-mini",
+      "timeoutMs": 60000,
+      "maxHistoryMessages": 20,
+      "systemPrompt": ""
+    }
+  },
+  "stickers": {
+    "dir": "assets/stickers"
+  },
+  "rooms": {},
+  "desktop": {
+    "closeToTray": true,
+    "notifications": true,
+    "autoStart": false
+  },
+  "about": {
+    "firstMeet": ""
+  }
+}

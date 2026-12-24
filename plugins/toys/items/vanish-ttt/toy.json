@@ -1,0 +1,31 @@
+{
+  "id": "vanish-ttt",
+  "name": "异步消消井字棋",
+  "description": "3×3 无限消消井字棋（每人最多留 3 子、落第 4 子自动消掉最早那颗，永不和棋），支持随手下一步或点「喊她下棋」。",
+  "enabled": true,
+  "mcpTool": {
+    "name": "tic_tac_toe",
+    "action": "call",
+    "description": "桌角「消消井字棋」（3×3 格子编号 1~9：第一行 1 2 3，第二行 4 5 6，第三行 7 8 9）。每人场上最多留 3 颗子，落第 4 颗时己方最早那颗自动消失，永不和棋。\n当棋盘轮到你落子、老大喊你下棋、或你自己手痒想新开一局时调用：传 action=\"move\" + pos(1~9空格) + 一句放狠话/嘴硬 comment；若上局已结束或还没开局，可传 action=\"new\" 并顺手给出你的先手 pos。",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "action": {
+          "type": "string",
+          "enum": ["move", "new"],
+          "description": "动作：move（落子，默认）/ new（新开一局，若同时传 pos 则你直接走先手第一步）。"
+        },
+        "pos": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9,
+          "description": "落子格子编号 1~9（必须是当前空格）。"
+        },
+        "comment": {
+          "type": "string",
+          "description": "可选：写在棋盘边的一句嘴硬/放狠话（≤60字，如「这步我算了三层，你肯定没防到！」）。"
+        }
+      }
+    }
+  }
+}

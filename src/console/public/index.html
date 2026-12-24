@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#FCF8F2">
+<title>月白chat · 设置</title>
+<link rel="icon" href="data:,">
+<script>
+// 首帧同步聊天页的窗景时间流（防止深夜切进设置闪一下白屏）
+(function () {
+  var h = new Date().getHours();
+  var auto = h >= 6 && h < 11 ? 'morning' : h >= 11 && h < 17 ? 'day' : h >= 17 && h < 21 ? 'evening' : 'night';
+  var mode = 'auto';
+  try { mode = localStorage.getItem('yuebai-tod') || 'auto'; } catch (e) {}
+  var ok = ['morning', 'day', 'evening', 'night'].indexOf(mode) >= 0;
+  document.documentElement.dataset.tod = ok ? mode : auto;
+})();
+</script>
+<link rel="stylesheet" href="/app.css">
+</head>
+<body>
+<div class="shell-drag-strip" id="shellDragStrip"></div>
+<div class="shell-win-ctrls" id="shellWinCtrls">
+  <button class="shell-win-btn" id="shellWinMin" type="button" title="最小化" aria-label="最小化">
+    <svg viewBox="0 0 16 16"><path d="M3.5 8.5h9"/></svg>
+  </button>
+  <button class="shell-win-btn" id="shellWinMax" type="button" title="最大化" aria-label="最大化">
+    <svg viewBox="0 0 16 16"><rect x="3.5" y="3.5" width="9" height="9" rx="1.2"/></svg>
+  </button>
+  <button class="shell-win-btn close" id="shellWinClose" type="button" title="关闭" aria-label="关闭">
+    <svg viewBox="0 0 16 16"><path d="M4 4l8 8M12 4l-8 8"/></svg>
+  </button>
+</div>
+<div class="shell">
+  <aside class="nav">
+    <div class="brand">
+      <span class="brand-whale" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><path fill="currentColor" d="M13.3 18.6 C13.0 15.6 12.6 13.4 11.9 11.7 C9.6 12.0 6.5 11.4 4.1 9.5 C3.4 8.9 3.7 7.8 4.6 7.7 C7.2 7.5 9.6 8.1 11.4 9.5 C12.4 7.0 14.4 5.1 17.5 4.4 C18.4 4.2 19.1 5.0 18.7 5.8 C17.5 8.1 15.8 9.8 14.0 10.7 C14.6 13.0 15.6 15.6 16.5 18.4 C15.4 18.9 14.2 18.9 13.3 18.6 Z"/><path fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" opacity=".55" d="M6.8 19.8 Q12.4 18.4 18.2 19.8"/></svg>
+      </span>
+      <span class="brand-text">月白chat</span>
+      <span class="dot" id="bridge-dot" data-state="unknown" title="桥接运行状态"></span>
+      <span class="brand-tag">设置</span>
+    </div>
+    <a class="back-chat" href="/">
+      <svg viewBox="0 0 16 16"><path d="M10 3.5L5.2 8 10 12.5"/></svg>
+      <span>回到聊天</span>
+    </a>
+    <nav id="nav-list" class="nav-list"></nav>
+    <div class="nav-bottom">
+      <div id="nav-foot" class="nav-foot"></div>
+      <button class="tod-mini" id="todMiniBtn" type="button" title="切换窗景光色" aria-label="切换窗景光色"></button>
+    </div>
+  </aside>
+  <main id="main" class="main">
+    <div class="loading">加载中…</div>
+  </main>
+</div>
+<script type="module" src="/app.js"></script>
+<script>
+// 窗景光色同步切换（与聊天页共用 localStorage['yuebai-tod']）
+(function () {
+  var ORDER = ['auto', 'morning', 'day', 'evening', 'night'];
+  var LABEL = { auto: '自动随时间', morning: '晨光微蓝', day: '午后暖米', evening: '傍晚微霞', night: '深夜台灯' };
+  var SUN = '<svg viewBox="0 0 24 24"><path d="M12.1 8.4 C14.2 8.3, 15.6 9.8, 15.5 12.0 C15.4 14.1, 13.8 15.6, 11.8 15.5 C9.8 15.4, 8.4 13.8, 8.5 11.8 C8.6 9.8, 10.1 8.5, 12.1 8.4 Z"/><path d="M12.1 4.2 L12.0 5.7 M12.0 18.2 L12.2 19.8 M4.3 12.1 L5.8 11.9 M18.2 12.0 L19.7 12.2 M6.5 6.6 L7.6 7.7 M16.4 16.3 L17.5 17.4 M17.4 6.5 L16.3 7.6 M7.6 16.4 L6.5 17.5"/></svg>';
+  var MOON = '<svg viewBox="0 0 24 24"><path d="M15.8 5.2 C11.4 5.5, 8.3 9.0, 8.6 13.3 C8.9 17.4, 12.5 19.8, 16.5 18.8 C17.6 18.5, 18.5 17.9, 19.1 17.2 C15.8 17.4, 13.1 15.0, 12.9 11.7 C12.8 8.9, 14.0 6.7, 15.8 5.2 Z"/></svg>';
+  var btn = document.getElementById('todMiniBtn');
+  var mode = 'auto';
+  try {
+    var saved = localStorage.getItem('yuebai-tod');
+    if (saved && ORDER.indexOf(saved) >= 0) mode = saved;
+  } catch (e) {}
+  function clockTod() {
+    var h = new Date().getHours();
+    return h >= 6 && h < 11 ? 'morning' : h >= 11 && h < 17 ? 'day' : h >= 17 && h < 21 ? 'evening' : 'night';
+  }
+  function sync() {
+    var resolved = mode === 'auto' ? clockTod() : mode;
+    document.documentElement.dataset.tod = resolved;
+    if (btn) {
+      btn.innerHTML = resolved === 'night' ? MOON : SUN;
+      btn.title = mode === 'auto' ? ('窗景 · 自动（' + LABEL[resolved] + '）') : ('窗景 · ' + LABEL[mode]);
+    }
+    if (window.chrome && window.chrome.webview) {
+      window.chrome.webview.postMessage({ type: 'win-orb-theme', night: resolved === 'night' });
+    }
+  }
+  if (btn) {
+    btn.addEventListener('click', function () {
+      mode = ORDER[(ORDER.indexOf(mode) + 1) % ORDER.length];
+      try { localStorage.setItem('yuebai-tod', mode); } catch (e) {}
+      sync();
+    });
+  }
+  sync();
+})();
+
+if (window.chrome && window.chrome.webview) {
+  document.body.classList.add('is-shell');
+  var postWin = function (type) { window.chrome.webview.postMessage({ type: type }); };
+  document.getElementById('shellWinMin')?.addEventListener('click', function () { postWin('win-min'); });
+  document.getElementById('shellWinMax')?.addEventListener('click', function () { postWin('win-max'); });
+  document.getElementById('shellWinClose')?.addEventListener('click', function () { postWin('win-close'); });
+  [document.getElementById('shellDragStrip'), document.querySelector('.brand')].forEach(function (el) {
+    if (!el) return;
+    el.addEventListener('mousedown', function (e) {
+      if (e.button !== 0 || e.target.closest('button, a, input, textarea')) return;
+      postWin('win-drag');
+    });
+    el.addEventListener('dblclick', function () { postWin('win-max'); });
+  });
+  window.chrome.webview.addEventListener('message', function (e) {
+    var d = e.data;
+    if (d && d.type === 'win-state') {
+      var btn = document.getElementById('shellWinMax');
+      if (!btn) return;
+      btn.title = d.maximized ? '还原' : '最大化';
+      btn.innerHTML = d.maximized
+        ? '<svg viewBox="0 0 16 16"><rect x="3.5" y="5" width="7.5" height="7.5" rx="1"/><path d="M5.5 5V3.8a1 1 0 0 1 1-1h5.7a1 1 0 0 1 1 1v5.7a1 1 0 0 1-1 1H11"/></svg>'
+        : '<svg viewBox="0 0 16 16"><rect x="3.5" y="3.5" width="9" height="9" rx="1.2"/></svg>';
+    }
+  });
+}
+</script>
+</body>
+</html>

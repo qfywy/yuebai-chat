@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="day">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#DCE8F4">
+<title>月白chat · 翻开新页</title>
+<link rel="stylesheet" href="/onboarding.css">
+</head>
+<body>
+
+<!-- 双底图叠层：日夜切换只变 opacity，避免换 src 闪白或卡顿 -->
+<div class="ob-bg" aria-hidden="true">
+  <img class="ob-bg-img day" src="/assets/onboarding-day.jpg" alt="" decoding="async">
+  <img class="ob-bg-img night" src="/assets/onboarding-night.jpg" alt="" decoding="async">
+  <div class="ob-bg-veil"></div>
+</div>
+
+<!-- 悬浮透明顶栏：两幕共用不重载；桌面壳子下通过 postMessage('win-drag') 拖动 -->
+<header class="ob-top" id="obTop">
+  <div class="ob-brand">
+    <span class="ob-whale" aria-hidden="true">
+      <svg viewBox="0 0 24 24">
+        <path fill="currentColor" d="M13.3 18.6 C13.0 15.6 12.6 13.4 11.9 11.7 C9.6 12.0 6.5 11.4 4.1 9.5 C3.4 8.9 3.7 7.8 4.6 7.7 C7.2 7.5 9.6 8.1 11.4 9.5 C12.4 7.0 14.4 5.1 17.5 4.4 C18.4 4.2 19.1 5.0 18.7 5.8 C17.5 8.1 15.8 9.8 14.0 10.7 C14.6 13.0 15.6 15.6 16.5 18.4 C15.4 18.9 14.2 18.9 13.3 18.6 Z"/>
+        <path fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" opacity=".55" d="M6.8 19.8 Q12.4 18.4 18.2 19.8"/>
+      </svg>
+    </span>
+    <div class="ob-brand-txt">
+      <strong>DSH Chat</strong>
+      <span>新一页 · 创造你的陪伴</span>
+    </div>
+  </div>
+
+  <div class="ob-top-right">
+    <a class="ob-pill-btn" href="/index.html" title="打开设置与控制台">控制台</a>
+    <button type="button" class="ob-icon-btn" id="btnPeekBg" aria-pressed="false" title="虚化信息卡，看全背景" aria-label="虚化信息卡，看全背景">
+      <svg viewBox="0 0 24 24"><path d="M2.6 12s3.4-6.2 9.4-6.2S21.4 12 21.4 12s-3.4 6.2-9.4 6.2S2.6 12 2.6 12z"/><circle cx="12" cy="12" r="2.6"/></svg>
+    </button>
+    <div class="ob-theme-switch" role="group" aria-label="日夜模式切换">
+      <button type="button" class="ob-th-btn" data-set-theme="day" title="日落窗景" aria-label="日落窗景">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M3 12h2M19 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+      </button>
+      <button type="button" class="ob-th-btn" data-set-theme="night" title="深夜深海" aria-label="深夜深海">
+        <svg viewBox="0 0 24 24"><path d="M19.5 14.5A7.5 7.5 0 0 1 9.5 4.5a7.5 7.5 0 1 0 10 10z"/></svg>
+      </button>
+    </div>
+    <div class="ob-win-ctrls" id="obWinCtrls">
+      <button class="ob-win-btn" id="obWinMin" type="button" title="最小化" aria-label="最小化">
+        <svg viewBox="0 0 16 16"><path d="M3.5 8.5h9"/></svg>
+      </button>
+      <button class="ob-win-btn" id="obWinMax" type="button" title="最大化" aria-label="最大化">
+        <svg viewBox="0 0 16 16"><rect x="3.5" y="3.5" width="9" height="9" rx="1.2"/></svg>
+      </button>
+      <button class="ob-win-btn close" id="obWinClose" type="button" title="关闭" aria-label="关闭">
+        <svg viewBox="0 0 16 16"><path d="M4 4l8 8M12 4l-8 8"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- 主舞台：左侧标题 + 右侧磨砂玻璃卡（两幕平滑变形） -->
+<main class="ob-stage" id="obStage">
+  <section class="ob-hero" id="obHero">
+    <h1>备好白饭，翻开新页！</h1>
+    <p><i class="ob-rule"></i>记下第一位住进窗边的小家伙</p>
+  </section>
+
+  <section class="ob-card" id="obCard" aria-live="polite">
+    <!-- ── 第一幕：创建角色扉页 ── -->
+    <div class="ob-act ob-act-1" id="act1">
+      <div class="ob-id-row">
+        <div class="ob-avatar-pick" id="avatarDrop" role="button" tabindex="0" title="点击或拖拽上传头像（自动裁方压缩）">
+          <img id="avatarPreview" alt="" hidden>
+          <div class="ob-avatar-ph" id="avatarPh">
+            <svg viewBox="0 0 24 24"><path d="M4.8 8.2h3.1l1.4-2.1h5.4l1.4 2.1h3.1a1.8 1.8 0 0 1 1.8 1.8v8.1a1.8 1.8 0 0 1-1.8 1.8H4.8A1.8 1.8 0 0 1 3 18.1V10a1.8 1.8 0 0 1 1.8-1.8z"/><circle cx="12" cy="13.8" r="3.1"/></svg>
+            <span>传头像</span>
+          </div>
+          <span class="ob-avatar-plus">+</span>
+          <input type="file" id="avatarFile" accept="image/*" hidden>
+        </div>
+
+        <label class="ob-field">
+          <span class="ob-lbl">TA 的名字 <em>*</em></span>
+          <input id="fName" type="text" maxlength="24" placeholder="给 TA 起个名字…" autocomplete="off">
+        </label>
+
+        <label class="ob-field">
+          <span class="ob-lbl">TA 怎么叫你</span>
+          <input id="fUserCall" type="text" maxlength="20" placeholder="例如：鱼片 / 昵称" autocomplete="off">
+        </label>
+
+        <label class="ob-field ob-field-city">
+          <span class="ob-lbl">窗外城市</span>
+          <div class="ob-input-ic">
+            <input id="fCity" type="text" maxlength="30" placeholder="例如：杭州" autocomplete="off">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.8 16.8h10.6a3.6 3.6 0 0 0 .5-7.1A5.2 5.2 0 0 0 7.7 8.4a3.9 3.9 0 0 0-.9 8.4z"/></svg>
+          </div>
+        </label>
+      </div>
+
+      <!-- 中部可滚动区：小屏笔记本下保证底部提交栏始终可见 -->
+      <div class="ob-scroll" id="obScroll">
+        <div class="ob-sec-head">
+          <div class="ob-sec-title">
+            <h2 id="modeHeading">给 TA 贴几个小标签</h2>
+            <span class="ob-mini-whale" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path fill="currentColor" d="M13.3 18.6 C13.0 15.6 12.6 13.4 11.9 11.7 C9.6 12.0 6.5 11.4 4.1 9.5 C3.4 8.9 3.7 7.8 4.6 7.7 C7.2 7.5 9.6 8.1 11.4 9.5 C12.4 7.0 14.4 5.1 17.5 4.4 C18.4 4.2 19.1 5.0 18.7 5.8 C17.5 8.1 15.8 9.8 14.0 10.7 C14.6 13.0 15.6 15.6 16.5 18.4 C15.4 18.9 14.2 18.9 13.3 18.6 Z"/></svg>
+            </span>
+          </div>
+          <div class="ob-mode-links">
+            <button type="button" class="ob-link on" data-mode="tags">标签捏卡</button>
+            <i>|</i>
+            <button type="button" class="ob-link" data-mode="templates">挑示范</button>
+            <i>|</i>
+            <button type="button" class="ob-link" data-mode="markdown">贴 Markdown</button>
+          </div>
+        </div>
+
+        <!-- 入口 A：标签 + 台词 -->
+        <div class="ob-pane" id="paneTags">
+          <div class="ob-sec-sub">点一点，捏出 TA 的脾气（支持点 + 添加自定义标签）</div>
+          <div class="ob-tag-rows" id="tagRows"></div>
+
+          <div class="ob-quote-wrap">
+            <img class="ob-chibi" src="/assets/onboarding-chibi.png" alt="" aria-hidden="true" decoding="async">
+            <div class="ob-quote-box">
+              <div class="ob-quote-hd">
+                <span>TA 的一句典型台词</span>
+                <svg class="ob-bowl-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.6 12.6 C7.4 12.2, 16.6 12.2, 19.4 12.6 C19.1 16.7, 16.2 19.2, 12.0 19.3 C7.8 19.2, 4.9 16.7, 4.6 12.6 Z"/><path d="M9.4 19.2 L9.1 20.8 Q12.0 21.1 14.9 20.8 L14.6 19.2"/><path d="M6.4 12.3 C7.5 9.6, 9.6 8.6, 12.0 8.7 C14.4 8.8, 16.5 9.8, 17.6 12.3" opacity=".6"/></svg>
+                <span class="ob-quote-mark" aria-hidden="true">”</span>
+              </div>
+              <textarea id="fSampleLine" rows="2" maxlength="160" placeholder="例如：“我是鲸，是哺乳动物，才不是什么肥鱼！……饭呢？”"></textarea>
+            </div>
+          </div>
+        </div>
+
+        <!-- 入口 B：挑示范卡 -->
+        <div class="ob-pane" id="paneTemplates" hidden>
+          <div class="ob-sec-sub">挑一位现成的窗边搭子，点中后可直接改名字、微调人设，你的标签草稿会保留</div>
+          <div class="ob-tpl-list" id="tplList">
+            <div class="ob-tpl-empty">正在翻开示范角色册…</div>
+          </div>
+        </div>
+
+        <!-- 入口 C：贴 Markdown / 润色结果预览 -->
+        <div class="ob-pane" id="paneMarkdown" hidden>
+          <div class="ob-md-bar">
+            <span class="ob-md-tip" id="mdTip">自由格式原样保存，不要求固定分段</span>
+            <div class="ob-md-acts">
+              <button type="button" class="ob-mini-btn" id="btnImportMd">导入 .md</button>
+              <button type="button" class="ob-mini-btn" id="btnBackTags" hidden>退回标签原稿</button>
+              <span class="ob-md-len" id="mdLen">0 字</span>
+            </div>
+            <input type="file" id="mdFile" accept=".md,.txt,text/markdown,text/plain" hidden>
+          </div>
+          <textarea class="ob-md-area" id="fMarkdown" rows="9" placeholder="把你的角色卡 Markdown 直接粘贴在这里，或者在「标签捏卡」里点「帮我润色成活人卡」生成一版再微调…"></textarea>
+        </div>
+      </div>
+
+      <!-- 底部固定提交与插件栏 -->
+      <div class="ob-foot">
+        <div class="ob-warn-banner" id="existingWarn" hidden></div>
+        <div class="ob-actions">
+          <button type="button" class="ob-btn ghost" id="btnPolish">
+            <svg viewBox="0 0 24 24"><path d="M16.5 4.5l3 3L8.2 18.8l-4.2 1.2 1.2-4.2L16.5 4.5z"/></svg>
+            <span id="polishLabel">帮我润色成活人卡</span>
+          </button>
+          <button type="button" class="ob-btn primary" id="btnSubmit">
+            <svg viewBox="0 0 24 24"><path d="M4.6 12.8 C7.4 12.4, 16.6 12.4, 19.4 12.8 C19.1 16.7, 16.2 19.2, 12.0 19.3 C7.8 19.2, 4.9 16.7, 4.6 12.8 Z"/><path d="M9.6 7.4 Q9.1 6.0 9.9 4.8 M14.2 7.3 Q14.7 5.9 13.9 4.7"/></svg>
+            <span id="submitLabel">写好这一页 →</span>
+          </button>
+        </div>
+
+        <div class="ob-desk-bar">
+          <span class="ob-desk-summary" id="deskSummary">桌角已摆好：✓ 不只七秒记忆 · ✓ 闹钟便条 · ✓ 手账与小本本 · ✓ 零食与玩具</span>
+          <div class="ob-desk-pop-wrap">
+            <button type="button" class="ob-desk-adj" id="btnDeskAdj" aria-expanded="false">调整</button>
+            <div class="ob-desk-pop" id="deskPop" hidden></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── 第二幕：迎新等待室（同卡收窄平滑切换） ── -->
+    <div class="ob-act ob-act-2" id="act2" hidden>
+      <div class="ob-wait-eyebrow" id="waitEyebrow">正在替新伙伴收拾窗边</div>
+      <h2 class="ob-wait-title" id="waitTitle">配置已写好，等待 DSH 就绪…</h2>
+      <p class="ob-wait-sub" id="waitSub">请重启一下本地 DSH，这边每 2 秒会自动感应</p>
+
+      <div class="ob-wait-art">
+        <img src="/assets/onboarding-chibi.png" alt="" aria-hidden="true" decoding="async">
+      </div>
+
+      <div class="ob-prog-wrap">
+        <div class="ob-prog-head">
+          <span class="ob-prog-dot" id="progDot"></span>
+          <span class="ob-prog-txt" id="progTxt">正在感应 DSH 重启与预设加载…</span>
+        </div>
+        <div class="ob-prog-track" id="progTrack">
+          <div class="ob-prog-bar" id="progBar"></div>
+        </div>
+      </div>
+
+      <ul class="ob-steps" id="waitSteps">
+        <li data-step="cardWritten"><i></i><span id="stepCardTxt">角色卡与人设已落盘</span></li>
+        <li data-step="configReady"><i></i><span>桌角插件与窗外配置已写好</span></li>
+        <li data-step="presetBuilt"><i></i><span>DSH 预设已构建并同步</span></li>
+        <li data-step="dshReady"><i></i><span id="stepDshTxt">等待 DSH 重启并加载新预设…</span></li>
+      </ul>
+
+      <div class="ob-timeout-box" id="timeoutBox" hidden>
+        <p id="timeoutMsg">还没感应到 DSH 重启，可以先点右上角「控制台」看一眼日志，或手动重启 DSH 后点这里检测。</p>
+        <div class="ob-timeout-acts">
+          <button type="button" class="ob-mini-btn" id="btnCheckNow">我已重启，立刻检测</button>
+          <button type="button" class="ob-mini-btn" id="btnBackEdit">返回修改</button>
+        </div>
+      </div>
+
+      <button type="button" class="ob-btn primary ob-enter-btn" id="btnEnterChat" disabled>
+        <span id="enterLabel">等待 DSH 就绪…</span>
+      </button>
+      <button type="button" class="ob-escape-link" id="btnEnterAnyway">我已经重启好了，直接进聊天 →</button>
+
+      <div class="ob-wait-foot" id="waitFoot">正在检测本地 DSH 状态…</div>
+    </div>
+  </section>
+</main>
+
+<div class="ob-toast" id="obToast" role="status" aria-live="polite"></div>
+
+<script type="module" src="/onboarding.js"></script>
+</body>
+</html>

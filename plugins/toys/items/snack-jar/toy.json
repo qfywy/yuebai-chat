@@ -1,0 +1,24 @@
+{
+  "id": "snack-jar",
+  "name": "桌角小零食罐",
+  "description": "往桌角玻璃罐里塞砂糖橘、白米饭团、小鱼干等零食；月白嘴馋或醒来时可以顺手摸走一颗吃掉并留张小纸条。",
+  "enabled": true,
+  "mcpTool": {
+    "name": "snack_jar",
+    "action": "eat",
+    "description": "桌角小零食罐。当你嘴馋、看到老大刚往罐子里塞了新零食、或自己醒来想摸点吃的时调用：从罐子里摸走 1 颗零食吃掉，并在罐子边留一张偷吃小纸条。每次只吃 1 颗，别一口气清零；没兴致不用强行调。",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "item": {
+          "type": "string",
+          "description": "想摸走吃的零食名字（如「砂糖橘」「白米饭团」「小鱼干」）；留空则顺手摸最上面那颗。"
+        },
+        "comment": {
+          "type": "string",
+          "description": "留在罐子边的偷吃小纸条（≤80字，如「趁老大没看顺走一颗橘子，嘶有点酸但还是吃完了！」）。"
+        }
+      }
+    }
+  }
+}

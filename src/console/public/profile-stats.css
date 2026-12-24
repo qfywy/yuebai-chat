@@ -1,0 +1,666 @@
+/* ── 「我们的小档案」增量模块：日常足迹 · 手账月历 / 常聊时段 / 聊天小统计 ──
+   零重型依赖、仅 transform/opacity 过渡动画、完整兼容暖白亮色与深灰蓝护眼暗色。 */
+
+:root {
+  --paper-bg: #FFFDF9;
+  --paper-dot: rgba(164, 158, 148, 0.24);
+  --border-muted: #E6E0D5;
+  --border-dashed: #DDD5C7;
+  --text-main: #333942;
+  --text-sub: #767E89;
+  --text-faint: #A49E94;
+  --text-weekend: #8A7D72;
+  --accent-cal: #5C738E;
+  --journal-dot: #E8A87C;
+  --washi-bg: rgba(142, 168, 192, 0.26);
+  --wash-1: rgba(92, 115, 142, 0.12);
+  --wash-2: rgba(92, 115, 142, 0.24);
+  --wash-3: rgba(92, 115, 142, 0.36);
+  --tooltip-bg: #333942;
+  --tooltip-text: #F8F6F1;
+  --ps-hand: "Iansui", "Kaiti SC", "STKaiti", "KaiTi", serif;
+}
+
+[data-tod="morning"] {
+  --paper-bg: #FAFBFD;
+  --paper-dot: rgba(128, 150, 174, 0.22);
+  --border-muted: #DCE4EC;
+  --border-dashed: #D2DCE6;
+  --washi-bg: rgba(132, 168, 200, 0.24);
+}
+
+[data-tod="evening"] {
+  --paper-bg: #FCF6EF;
+  --paper-dot: rgba(176, 146, 128, 0.22);
+  --border-muted: #E7D9CB;
+  --border-dashed: #DECFC0;
+  --washi-bg: rgba(212, 158, 126, 0.24);
+}
+
+[data-tod="night"],
+[data-theme="dark"] {
+  --paper-bg: #232A35;
+  --paper-dot: rgba(130, 145, 168, 0.16);
+  --border-muted: #303948;
+  --border-dashed: #364152;
+  --text-main: #E3DDD3;
+  --text-sub: #9AA3B0;
+  --text-faint: #687180;
+  --text-weekend: #A3988C;
+  --accent-cal: #7D9BBE;
+  --journal-dot: #D49266;
+  --washi-bg: rgba(125, 155, 190, 0.22);
+  --wash-1: rgba(125, 155, 190, 0.14);
+  --wash-2: rgba(125, 155, 190, 0.28);
+  --wash-3: rgba(125, 155, 190, 0.42);
+  --tooltip-bg: #333D4D;
+  --tooltip-text: #E3DDD3;
+}
+
+.ps-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  position: relative;
+}
+
+/* ── 公共纸感卡片 ── */
+.ps-card {
+  position: relative;
+  background-color: var(--paper-bg);
+  background-image: radial-gradient(var(--paper-dot) 1px, transparent 0);
+  background-size: 16px 16px;
+  border: 1px solid var(--border-muted);
+  border-radius: 16px;
+  padding: 18px 20px 16px;
+  color: var(--text-main);
+}
+
+/* 顶部居中海盐蓝和纸胶带 */
+.ps-washi {
+  position: absolute;
+  top: -9px;
+  left: 50%;
+  width: 72px;
+  height: 18px;
+  transform: translateX(-50%) rotate(-1.2deg);
+  background: var(--washi-bg);
+  pointer-events: none;
+  clip-path: polygon(
+    0% 8%, 3% 0%, 6% 9%, 100% 4%,
+    97% 18%, 100% 34%, 97% 50%, 100% 66%, 97% 84%, 100% 96%,
+    4% 100%, 0% 88%, 3% 70%, 0% 52%, 3% 34%, 0% 20%
+  );
+  backdrop-filter: blur(1px);
+}
+
+/* ── 模块 A：日常足迹 · 手账月历 ── */
+.cal-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+}
+
+.cal-head-l {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.cal-kicker {
+  font-size: 11px;
+  letter-spacing: 0.6px;
+  color: var(--text-faint);
+}
+
+.cal-month-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.cal-month-label {
+  font-family: var(--ps-hand);
+  font-size: 22px;
+  line-height: 1.15;
+  color: var(--text-main);
+  letter-spacing: 0.5px;
+}
+
+.cal-season-icon {
+  width: 16px;
+  height: 16px;
+  flex: 0 0 16px;
+  color: var(--accent-cal);
+  opacity: 0.85;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.cal-head-r {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.cal-summary {
+  font-family: var(--ps-hand);
+  font-size: 12px;
+  color: var(--text-sub);
+  white-space: nowrap;
+}
+
+.cal-nav {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.cal-nav-btn {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  border: 1px solid var(--border-muted);
+  background: var(--paper-bg);
+  color: var(--text-sub);
+  font-size: 15px;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  padding: 0;
+  transition: opacity 140ms ease, transform 140ms ease;
+}
+
+.cal-nav-btn:hover:not(:disabled) {
+  color: var(--text-main);
+  border-color: var(--accent-cal);
+  transform: translateY(-1px);
+}
+
+.cal-nav-btn:disabled {
+  opacity: 0.32;
+  cursor: not-allowed;
+}
+
+/* 星期头 */
+.cal-weekdays {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  text-align: center;
+  margin-bottom: 6px;
+}
+
+.cal-wd {
+  font-size: 11px;
+  color: var(--text-faint);
+  padding: 4px 0;
+  letter-spacing: 0.4px;
+}
+
+.cal-wd.is-weekend {
+  color: var(--text-weekend);
+}
+
+/* 日期体（切月仅做 opacity + transform 140ms 轻淡切换） */
+.cal-body {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  row-gap: 6px;
+  column-gap: 2px;
+  opacity: 1;
+  transform: translateY(0);
+  transition: opacity 140ms ease, transform 140ms ease;
+}
+
+.cal-body.is-switching {
+  opacity: 0;
+  transform: translateY(3px);
+}
+
+.cal-cell-empty {
+  height: 40px;
+}
+
+.cal-day {
+  position: relative;
+  height: 40px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  border: 0;
+  padding: 0;
+  cursor: default;
+  color: var(--text-main);
+  outline: none;
+}
+
+.cal-day.is-out {
+  opacity: 0.45;
+  pointer-events: none;
+}
+
+.cal-day.is-weekend:not(.is-out) .cal-num {
+  color: var(--text-weekend);
+}
+
+.cal-day.has-journal:not(.is-out) {
+  cursor: pointer;
+}
+
+.cal-day-disc {
+  position: relative;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 140ms ease, opacity 140ms ease;
+}
+
+.cal-day:not(.is-out):hover .cal-day-disc,
+.cal-day:not(.is-out):focus-visible .cal-day-disc {
+  transform: scale(1.08);
+}
+
+.cal-day.wash-1 .cal-day-disc {
+  background: var(--wash-1);
+}
+
+.cal-day.wash-2 .cal-day-disc {
+  background: var(--wash-2);
+}
+
+.cal-day.wash-3 .cal-day-disc {
+  background: var(--wash-3);
+}
+
+.cal-num {
+  position: relative;
+  z-index: 2;
+  font-family: var(--ps-hand);
+  font-size: 14px;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+.cal-day.wash-3 .cal-num {
+  font-weight: 700;
+}
+
+/* 手绘铅笔圆圈（>= 60 句） */
+.cal-pencil-ring {
+  position: absolute;
+  inset: -3px;
+  width: calc(100% + 6px);
+  height: calc(100% + 6px);
+  color: var(--accent-cal);
+  opacity: 0.62;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.25;
+  stroke-linecap: round;
+  pointer-events: none;
+}
+
+/* 写了手账：底部暖橘色圆点 */
+.cal-journal-dot {
+  position: absolute;
+  bottom: 3px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 4.5px;
+  height: 4.5px;
+  border-radius: 50%;
+  background: var(--journal-dot);
+  z-index: 3;
+  pointer-events: none;
+}
+
+/* 初见那天：右上角暖橘色小星标 */
+.cal-first-star {
+  position: absolute;
+  top: -3px;
+  right: -4px;
+  width: 11px;
+  height: 11px;
+  color: var(--journal-dot);
+  fill: currentColor;
+  z-index: 3;
+  pointer-events: none;
+}
+
+/* 今天：底部外侧海盐蓝短横线 */
+.cal-today-bar {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 14px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--accent-cal);
+  pointer-events: none;
+}
+
+/* 底部图例 */
+.cal-foot {
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px dashed var(--border-dashed);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.cal-legend {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.cal-leg-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 11px;
+  color: var(--text-sub);
+}
+
+.cal-leg-sw {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  flex: 0 0 10px;
+}
+
+.cal-leg-sw.w1 {
+  background: var(--wash-1);
+  border: 1px solid var(--border-muted);
+}
+
+.cal-leg-sw.w3 {
+  background: var(--wash-3);
+}
+
+.cal-leg-sw.jdot {
+  width: 6px;
+  height: 6px;
+  flex: 0 0 6px;
+  background: var(--journal-dot);
+}
+
+.cal-season-phrase {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-family: var(--ps-hand);
+  font-size: 11.5px;
+  color: var(--text-faint);
+}
+
+.cal-cup-icon {
+  width: 15px;
+  height: 15px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* ── 底部双栏（桌面端 1.35fr 1fr，窄屏 < 720px 单列） ── */
+.ps-bottom-grid {
+  display: grid;
+  grid-template-columns: 1.35fr 1fr;
+  gap: 14px;
+}
+
+@media (max-width: 720px) {
+  .ps-bottom-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.ps-sub-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 12px;
+  flex-wrap: wrap;
+}
+
+.ps-sub-title {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-main);
+  letter-spacing: 0.4px;
+}
+
+.ps-sub-hint {
+  font-size: 11.5px;
+  color: var(--text-sub);
+}
+
+/* ── 模块 B：常聊时段（24 小时纯 CSS Flex 竖条） ── */
+.hr-chart {
+  height: 98px;
+  display: flex;
+  align-items: flex-end;
+  gap: 3px;
+  padding-top: 8px;
+  border-bottom: 1px dashed var(--border-dashed);
+}
+
+.hr-bar-wrap {
+  flex: 1 1 0;
+  height: 100%;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  cursor: pointer;
+  outline: none;
+  background: transparent;
+  border: 0;
+  padding: 0;
+}
+
+.hr-bar {
+  width: 100%;
+  max-width: 12px;
+  border-radius: 3px 3px 1px 1px;
+  background: var(--wash-2);
+  transform-origin: bottom;
+  transition: transform 140ms ease, opacity 140ms ease;
+}
+
+.hr-bar.is-zero {
+  background: var(--border-muted);
+  opacity: 0.6;
+}
+
+.hr-bar.is-peak {
+  background: var(--accent-cal);
+}
+
+.hr-bar-wrap:hover .hr-bar,
+.hr-bar-wrap:focus-visible .hr-bar {
+  transform: scaleY(1.06);
+  opacity: 0.92;
+}
+
+.hr-ticks {
+  margin-top: 6px;
+  display: flex;
+  justify-content: space-between;
+  font-size: 10.5px;
+  color: var(--text-faint);
+  font-variant-numeric: tabular-nums;
+  padding: 0 2px;
+}
+
+/* ── 模块 C：聊天小统计（3 项真实衍生指标） ── */
+.stat-list {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.stat-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  padding-bottom: 8px;
+  border-bottom: 1px dashed var(--border-dashed);
+}
+
+.stat-row:last-child {
+  padding-bottom: 0;
+  border-bottom: 0;
+}
+
+.stat-label {
+  font-size: 12px;
+  color: var(--text-sub);
+}
+
+.stat-val-wrap {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 3px;
+}
+
+.stat-val {
+  font-family: var(--ps-hand);
+  font-size: 20px;
+  line-height: 1.1;
+  color: var(--text-main);
+  font-variant-numeric: tabular-nums;
+}
+
+.stat-unit {
+  font-size: 11px;
+  color: var(--text-faint);
+}
+
+/* ── 悬浮轻量 Tooltip（仅 transform / opacity） ── */
+.ps-tooltip {
+  position: fixed;
+  z-index: 9999;
+  pointer-events: none;
+  padding: 5px 10px;
+  border-radius: 8px;
+  background: var(--tooltip-bg);
+  color: var(--tooltip-text);
+  font-size: 11.5px;
+  line-height: 1.4;
+  white-space: nowrap;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.16);
+  opacity: 0;
+  transform: translate(-50%, calc(-100% - 6px));
+  transition: opacity 120ms ease, transform 120ms ease;
+}
+
+.ps-tooltip.is-show {
+  opacity: 1;
+  transform: translate(-50%, calc(-100% - 10px));
+}
+
+.ps-loading {
+  font-size: 12px;
+  color: var(--text-faint);
+  text-align: center;
+  padding: 18px 0;
+}
+
+/* ── 贴边窄窗（Companion Mode，物理宽 340px）紧凑适配 ── */
+body.is-compact .ps-card {
+  padding: 14px 10px 12px;
+  border-radius: 13px;
+}
+
+body.is-compact .ps-washi {
+  width: 54px;
+  height: 14px;
+  top: -7px;
+}
+
+body.is-compact .cal-head {
+  gap: 6px;
+  margin-bottom: 10px;
+}
+
+body.is-compact .cal-month-label {
+  font-size: 18px;
+}
+
+body.is-compact .cal-summary {
+  font-size: 11px;
+}
+
+body.is-compact .cal-nav-btn {
+  width: 22px;
+  height: 22px;
+  font-size: 13px;
+}
+
+body.is-compact .cal-day,
+body.is-compact .cal-cell-empty {
+  height: 30px;
+}
+
+body.is-compact .cal-day-disc {
+  width: 24px;
+  height: 24px;
+}
+
+body.is-compact .cal-num {
+  font-size: 12px;
+}
+
+body.is-compact .cal-journal-dot {
+  width: 3.5px;
+  height: 3.5px;
+  bottom: 2px;
+}
+
+body.is-compact .cal-today-bar {
+  width: 11px;
+}
+
+body.is-compact .cal-foot {
+  gap: 6px;
+}
+
+body.is-compact .cal-legend {
+  gap: 8px;
+}
+
+body.is-compact .ps-bottom-grid {
+  grid-template-columns: 1fr;
+  gap: 10px;
+}
+
+body.is-compact .hr-chart {
+  height: 76px;
+  gap: 2px;
+}
+
+body.is-compact .stat-val {
+  font-size: 17px;
+}

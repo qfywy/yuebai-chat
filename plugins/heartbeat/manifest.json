@@ -1,0 +1,80 @@
+{
+  "id": "heartbeat",
+  "name": "自定闹钟（心跳）",
+  "version": "0.1.0",
+  "description": "让月白自己定闹钟、到点叫醒她；也可在设置页自定义勿扰时段、查看/手动添加或取消闹钟。停用即关闭。",
+  "order": 20,
+  "enabled": true,
+  "friendSelectable": false,
+  "hooks": [
+    "beforePrompt",
+    "onAction",
+    "dispose"
+  ],
+  "entry": "./index.mjs",
+  "panel": "public/panel.js",
+  "settings": {
+    "defaults": {
+      "dndEnabled": true,
+      "dndStart": "01:30",
+      "dndEnd": "08:00",
+      "maxPending": 3,
+      "minAfterMinutes": 5,
+      "maxAfterHours": 72,
+      "expireMinutes": 120,
+      "avoidPeak": false
+    },
+    "groups": [
+      {
+        "title": "勿扰时段（北京时间）",
+        "hint": "月白自己定闹钟落在勿扰时段内时，会温和提示她换个时间；你在下面手动定的不受限。支持跨午夜，如 01:30 ~ 08:00。",
+        "keys": [
+          "dndEnabled",
+          "dndStart",
+          "dndEnd"
+        ]
+      },
+      {
+        "title": "数量与防刷屏护栏",
+        "hint": "高峰期默认照常响；若想避开工作日 9–12 / 14–18 点，可勾选最下方开关。",
+        "keys": [
+          "maxPending",
+          "minAfterMinutes",
+          "maxAfterHours",
+          "expireMinutes",
+          "avoidPeak"
+        ]
+      }
+    ],
+    "fields": {
+      "dndEnabled": {
+        "label": "启用勿扰时段（避免深夜叫醒）",
+        "type": "bool"
+      },
+      "dndStart": {
+        "label": "勿扰开始时间",
+        "type": "time"
+      },
+      "dndEnd": {
+        "label": "勿扰结束时间",
+        "type": "time"
+      },
+      "maxPending": {
+        "label": "最多同时挂几个闹钟"
+      },
+      "minAfterMinutes": {
+        "label": "最短间隔（分钟）"
+      },
+      "maxAfterHours": {
+        "label": "最远可定（小时）"
+      },
+      "expireMinutes": {
+        "label": "关机超时作废（分钟）"
+      },
+      "avoidPeak": {
+        "label": "避开 DSH 高峰期（默认关=照常执行）",
+        "type": "bool"
+      }
+    }
+  }
+}

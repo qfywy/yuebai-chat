@@ -1,0 +1,78 @@
+{
+  "id": "toys",
+  "name": "桌角小玩具",
+  "version": "1.0.0",
+  "description": "统一管理桌角独立小玩具（小零食罐 / SVG 灵魂涂鸦板 / 消消井字棋）。每个玩具各自独立目录与数据文件，可单独启停或增删，主聊天零侵入。",
+  "entry": "index.mjs",
+  "enabled": true,
+  "friendSelectable": false,
+  "hooks": [
+    "beforePrompt",
+    "onAction",
+    "dispose"
+  ],
+  "panel": "public/panel.js",
+  "settings": {
+    "defaults": {
+      "enable_snack_jar": true,
+      "enable_doodle_board": true,
+      "enable_vanish_ttt": true,
+      "glanceHours": 6,
+      "snackCooldownMinutes": 30,
+      "snackMaxPerDay": 3,
+      "snackMaxCapacity": 8,
+      "doodleMaxPerDay": 5
+    },
+    "groups": [
+      {
+        "title": "子玩具独立开关",
+        "hint": "可单独停用任意一个子玩具；改完保存后，重启 DSH 即可从工具表隐藏/恢复对应工具。",
+        "keys": [
+          "enable_snack_jar",
+          "enable_doodle_board",
+          "enable_vanish_ttt"
+        ]
+      },
+      {
+        "title": "防遗忘余光与防刷屏护栏",
+        "hint": "glanceHours 设为 0 可关闭低频「桌角余光」；零食罐与涂鸦板自带冷却和每日上限。",
+        "keys": [
+          "glanceHours",
+          "snackCooldownMinutes",
+          "snackMaxPerDay",
+          "snackMaxCapacity",
+          "doodleMaxPerDay"
+        ]
+      }
+    ],
+    "fields": {
+      "enable_snack_jar": {
+        "label": "启用「桌角小零食罐」",
+        "type": "bool"
+      },
+      "enable_doodle_board": {
+        "label": "启用「SVG 灵魂涂鸦板」",
+        "type": "bool"
+      },
+      "enable_vanish_ttt": {
+        "label": "启用「异步消消井字棋」",
+        "type": "bool"
+      },
+      "glanceHours": {
+        "label": "桌角余光间隔（小时，0=关闭）"
+      },
+      "snackCooldownMinutes": {
+        "label": "偷吃冷却时长（分钟）"
+      },
+      "snackMaxPerDay": {
+        "label": "每日偷吃上限（颗）"
+      },
+      "snackMaxCapacity": {
+        "label": "零食罐最大容量（颗）"
+      },
+      "doodleMaxPerDay": {
+        "label": "每日涂鸦上限（幅）"
+      }
+    }
+  }
+}

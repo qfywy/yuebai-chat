@@ -1,0 +1,285 @@
+/* ── 写给别家的大肥鱼和老大们的一封信（信纸质感 · 适配四时段窗景主题） ── */
+
+.letter-wrap {
+  max-width: 680px;
+  margin: 4px auto 24px;
+  padding: 0 4px;
+}
+
+.letter-sheet {
+  position: relative;
+  background-color: var(--paper-bg, #FFFDF9);
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0,
+    transparent 31px,
+    rgba(164, 158, 148, 0.13) 31px,
+    rgba(164, 158, 148, 0.13) 32px
+  );
+  border: 1px solid var(--border-muted, #E6E0D5);
+  border-radius: 16px;
+  padding: 40px 44px 36px;
+  box-shadow: 0 6px 24px rgba(58, 48, 36, 0.06);
+  color: var(--text-main, #333942);
+}
+
+[data-tod="morning"] .letter-sheet {
+  background-color: var(--paper-bg, #FAFBFD);
+  border-color: var(--border-muted, #DCE4EC);
+}
+
+[data-tod="evening"] .letter-sheet {
+  background-color: var(--paper-bg, #FCF6EF);
+  border-color: var(--border-muted, #E7D9CB);
+}
+
+[data-tod="night"] .letter-sheet {
+  background-color: var(--paper-bg, #232A35);
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0,
+    transparent 31px,
+    rgba(130, 145, 168, 0.10) 31px,
+    rgba(130, 145, 168, 0.10) 32px
+  );
+  border-color: var(--border-muted, #303948);
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.34);
+  color: var(--text-main, #E3DDD3);
+}
+
+/* 顶部居中海盐蓝和纸胶带 */
+.letter-tape {
+  position: absolute;
+  top: -10px;
+  left: 50%;
+  width: 88px;
+  height: 20px;
+  transform: translateX(-50%) rotate(-1.4deg);
+  background: var(--washi-bg, rgba(142, 168, 192, 0.26));
+  pointer-events: none;
+  clip-path: polygon(
+    0% 8%, 3% 0%, 6% 9%, 100% 4%,
+    97% 18%, 100% 34%, 97% 50%, 100% 66%, 97% 84%, 100% 96%,
+    4% 100%, 0% 88%, 3% 70%, 0% 52%, 3% 34%, 0% 20%
+  );
+}
+
+.letter-kicker {
+  font-size: 11.5px;
+  letter-spacing: 0.12em;
+  color: var(--text-faint, #A49E94);
+  text-align: center;
+  margin-bottom: 10px;
+}
+
+.letter-title {
+  font-family: "Iansui", "Kaiti SC", "STKaiti", "KaiTi", serif;
+  font-size: 24px;
+  font-weight: 400;
+  line-height: 1.45;
+  text-align: center;
+  color: var(--text-main, #333942);
+  margin: 0 0 26px;
+  letter-spacing: 0.04em;
+}
+
+[data-tod="night"] .letter-title {
+  color: var(--text-main, #E3DDD3);
+}
+
+.letter-body {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.letter-p {
+  margin: 0;
+  font-size: 15px;
+  line-height: 32px;
+  color: var(--text-main, #333942);
+  word-break: break-word;
+}
+
+[data-tod="night"] .letter-p {
+  color: var(--text-main, #DCE2EA);
+}
+
+.letter-p.is-salutation {
+  font-family: "Iansui", "Kaiti SC", "STKaiti", "KaiTi", serif;
+  font-size: 16.5px;
+  margin-bottom: 2px;
+}
+
+.letter-p.is-highlight {
+  font-family: "Iansui", "Kaiti SC", "STKaiti", "KaiTi", serif;
+  font-size: 17px;
+  color: var(--accent-cal, #5C738E);
+  padding: 2px 0;
+}
+
+[data-tod="night"] .letter-p.is-highlight {
+  color: var(--accent-cal, #92B2D6);
+}
+
+.letter-p.is-item {
+  padding-left: 14px;
+  border-left: 2px solid var(--washi-bg, rgba(142, 168, 192, 0.32));
+}
+
+.letter-lead {
+  font-weight: 600;
+  color: var(--whale-ink, #3E678E);
+}
+
+[data-tod="night"] .letter-lead {
+  color: var(--whale, #76A8D8);
+}
+
+.letter-sign {
+  margin-top: 28px;
+  padding-top: 16px;
+  border-top: 1px dashed var(--border-dashed, #DDD5C7);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.letter-sign-right {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-left: auto;
+}
+
+.letter-moon {
+  width: 17px;
+  height: 17px;
+  color: var(--journal-dot, #E8A87C);
+  opacity: 0.88;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  flex: 0 0 17px;
+}
+
+.letter-sign-text {
+  font-family: "Iansui", "Kaiti SC", "STKaiti", "KaiTi", serif;
+  font-size: 19px;
+  color: var(--text-main, #333942);
+  letter-spacing: 0.08em;
+}
+
+[data-tod="night"] .letter-sign-text {
+  color: var(--text-main, #E3DDD3);
+}
+
+/* 底部轻量删除操作 */
+.letter-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.letter-del-btn {
+  padding: 4px 10px;
+  border-radius: 8px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--text-faint, #A49E94);
+  font-size: 12px;
+  cursor: pointer;
+  transition: color 140ms ease, background-color 140ms ease, border-color 140ms ease;
+}
+
+.letter-del-btn:hover {
+  color: #C85A4A;
+  background: rgba(200, 90, 74, 0.08);
+  border-color: rgba(200, 90, 74, 0.22);
+}
+
+.letter-del-confirm {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  color: var(--text-sub, #767E89);
+}
+
+.letter-del-confirm[hidden] {
+  display: none;
+}
+
+.letter-del-yes,
+.letter-del-no {
+  padding: 3px 9px;
+  border-radius: 7px;
+  font-size: 11.5px;
+  cursor: pointer;
+  border: 1px solid var(--border-muted, #E6E0D5);
+  background: transparent;
+  color: var(--text-sub, #767E89);
+  transition: opacity 140ms ease, background-color 140ms ease;
+}
+
+.letter-del-yes {
+  color: #fff;
+  background: #C85A4A;
+  border-color: #C85A4A;
+}
+
+.letter-del-yes:hover {
+  opacity: 0.9;
+}
+
+.letter-del-no:hover {
+  background: rgba(140, 126, 116, 0.12);
+}
+
+.letter-del-yes:disabled,
+.letter-del-no:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* 左侧会话栏里的信封头像 */
+.conv .ava.letter {
+  background: var(--warm-soft);
+  color: var(--accent);
+  border: 1px solid rgba(229, 141, 101, 0.28);
+}
+
+.conv .ava.letter svg {
+  width: 19px;
+  height: 19px;
+  display: block;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.65;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.conv-sep {
+  height: 1px;
+  margin: 6px 12px;
+  background: var(--line);
+  opacity: 0.7;
+}
+
+@media (max-width: 640px) {
+  .letter-sheet {
+    padding: 32px 22px 28px;
+  }
+  .letter-title {
+    font-size: 20px;
+  }
+  .letter-p {
+    font-size: 14px;
+    line-height: 28px;
+  }
+}

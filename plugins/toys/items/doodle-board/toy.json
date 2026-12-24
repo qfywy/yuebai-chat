@@ -1,0 +1,50 @@
+{
+  "id": "doodle-board",
+  "name": "SVG 灵魂涂鸦板",
+  "description": "月白手绘 200x200 极简低饱和 SVG 涂鸦，支持「她画你猜」与拍立得卡片贴进聊天流。",
+  "enabled": true,
+  "mcpTool": {
+    "name": "draw_doodle",
+    "action": "call",
+    "description": "桌角涂鸦板（200×200 暖纸画布）。当你聊到好玩的画面、想随手画张小画显摆、或者想发起「她画你猜」逗老大时调用。\n绘图护栏：\n- 画布固定 viewBox=\"0 0 200 200\"，elements 里只传内部图形元素（4~12 个简单 path/circle/ellipse/rect/line/polyline/polygon，stroke-linecap=\"round\"），不要包外层 <svg>。\n- 尽量只用 5 个低饱和手账色：炭灰 #4A5568、海盐蓝 #6B9AC4、暖橘 #E58D65、茶绿 #84A58C、奶油黄 #E9C46A，简笔画风越简洁越可爱。\n- 想玩「她画你猜」就传 is_guess_game=true，标题会被刮刮纸条遮住；等老大猜对或猜歪时可以调 action=\"reveal\" 翻牌揭晓。",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "action": {
+          "type": "string",
+          "enum": ["draw", "reveal"],
+          "description": "动作：draw（画一幅新涂鸦，默认）/ reveal（翻牌揭晓某幅猜词涂鸦的谜底）。"
+        },
+        "title": {
+          "type": "string",
+          "description": "action=\"draw\" 时必填：画的主题/谜底（≤20字，如「偷吃橘子的鲸鱼」）。"
+        },
+        "elements": {
+          "type": "string",
+          "description": "action=\"draw\" 时必填：200×200 画布内的简单 SVG 图形片段（4~12 个基础元素，不含外层 <svg> 标签）。"
+        },
+        "is_guess_game": {
+          "type": "boolean",
+          "description": "是否开启「她画你猜」模式（true=前端先遮住 title 让老大猜；默认 false）。"
+        },
+        "caption": {
+          "type": "string",
+          "description": "可选：写在拍立得白边上的一句小吐槽/旁白（≤60字）。"
+        },
+        "mood": {
+          "type": "string",
+          "enum": ["lazy", "happy", "quiet", "poke", "miss", "sigh"],
+          "description": "可选心情标签。"
+        },
+        "share_in_chat": {
+          "type": "boolean",
+          "description": "是否顺手把缩略图拍立得卡片贴进 1v1 聊天流显摆（默认 true）。"
+        },
+        "id": {
+          "type": "string",
+          "description": "action=\"reveal\" 时可选：要翻牌的涂鸦 id，不传则揭晓最近一幅未揭晓的猜词画。"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,253 @@
+/* ── 桌角小玩具（plugins/toys）独立样式：复用 chat.html 窗景 CSS 变量 ── */
+
+/* 1. 桌角小零食罐 */
+.jar-shell{
+  background:var(--card-bg);border:1px solid var(--line);border-radius:18px;
+  padding:16px 18px;box-shadow:0 2px 12px rgba(0,0,0,.035);
+  display:flex;flex-direction:column;gap:14px;
+}
+.jar-top{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.jar-cap-pill{
+  padding:2px 9px;border-radius:999px;font-size:11.5px;font-weight:600;
+  background:var(--warm-soft);color:var(--accent);font-variant-numeric:tabular-nums;
+}
+.jar-hint{font-size:12px;color:var(--muted-soft);margin-left:auto}
+.jar-grid{
+  display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;
+  padding:12px;border-radius:15px;
+  background:var(--chatbg);border:1.5px solid var(--line);
+}
+.jar-slot{
+  position:relative;min-height:74px;border-radius:12px;padding:8px 6px;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;
+  background:var(--card-bg);border:1px solid var(--line);text-align:center;
+  transition:transform .16s,border-color .16s;
+}
+.jar-slot:hover{transform:translateY(-1.5px);border-color:rgba(229,141,101,.45)}
+.jar-slot.empty{
+  background:transparent;border:1px dashed var(--line);opacity:.52;pointer-events:none;
+}
+.jar-slot .sn-ic{width:26px;height:26px;color:var(--accent);display:flex;align-items:center;justify-content:center}
+.jar-slot .sn-ic svg{width:24px;height:24px;display:block;fill:none;stroke:currentColor;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round}
+.jar-slot .sn-nm{font-size:12px;font-weight:600;color:var(--text);max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.jar-slot .sn-note{font-size:10.5px;color:var(--muted);max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.jar-slot .sn-rm{
+  position:absolute;top:4px;right:4px;width:19px;height:19px;border-radius:6px;
+  color:var(--muted-soft);font-size:12px;display:flex;align-items:center;justify-content:center;
+  opacity:0;transition:opacity .14s,background .14s,color .14s;
+}
+.jar-slot:hover .sn-rm{opacity:1}
+.jar-slot .sn-rm:hover{background:rgba(226,109,92,.14);color:#D45B4B}
+
+.jar-presets{display:flex;flex-wrap:wrap;gap:6px}
+.jar-preset{
+  display:inline-flex;align-items:center;gap:5px;padding:4px 10px;border-radius:999px;
+  font-size:12px;color:var(--muted);background:var(--chatbg);border:1px solid var(--line);
+  transition:background .14s,color .14s,border-color .14s;
+}
+.jar-preset svg{width:15px;height:15px;display:block;fill:none;stroke:currentColor;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round}
+.jar-preset:hover{background:var(--warm-soft);color:var(--text)}
+.jar-preset.on{background:var(--side-on);color:var(--accent);border-color:rgba(229,141,101,.45);font-weight:500}
+
+.jar-feed-form{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.jar-feed-form input{
+  border:1px solid var(--line);border-radius:9px;padding:6px 10px;
+  background:var(--chatbg);color:var(--text);font:12.5px/1.4 inherit;outline:none;
+}
+.jar-feed-form input:focus{border-color:rgba(229,141,101,.55)}
+.jar-feed-form .jf-name{width:128px}
+.jar-feed-form .jf-note{flex:1;min-width:170px}
+
+/* 留痕纸条：独立成第二张卡片，和零食罐分开，纸条两列铺开 */
+.jar-traces{
+  background:var(--card-bg);border:1px solid var(--line);border-radius:18px;
+  padding:16px 18px 18px;box-shadow:0 2px 12px rgba(0,0,0,.035);
+  display:flex;flex-direction:column;gap:6px;
+}
+.jar-traces-head{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.jar-count-pill{
+  padding:2px 9px;border-radius:999px;font-size:11.5px;font-weight:600;
+  background:var(--foam);color:var(--whale);font-variant-numeric:tabular-nums;
+}
+.jar-traces-hint{font-size:11.5px;color:var(--muted-soft);margin-bottom:6px}
+.jar-traces-empty{margin-top:4px}
+/* 两组分开：左「我塞进去的」、右「月白顺走的」，中间虚线隔开 */
+.jar-trace-groups{
+  display:grid;grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);
+  gap:16px;margin-top:4px;
+}
+.jar-trace-group{display:flex;flex-direction:column;gap:8px;min-width:0}
+.jar-trace-group + .jar-trace-group{padding-left:16px;border-left:1.5px dashed var(--line)}
+.jar-group-head{display:flex;align-items:center;gap:7px}
+.jar-group-title{font-size:12.5px;font-weight:600;letter-spacing:.3px}
+.jar-trace-group.feed .jar-group-title{color:var(--accent)}
+.jar-trace-group.eat .jar-group-title{color:var(--whale)}
+.jar-group-count{
+  padding:1px 8px;border-radius:999px;font-size:11px;font-weight:600;
+  background:var(--chatbg);border:1px solid var(--line);color:var(--muted);
+  font-variant-numeric:tabular-nums;
+}
+.jar-group-list{display:flex;flex-direction:column;gap:8px}
+.jar-group-empty{
+  font-size:12px;color:var(--muted-soft);padding:12px 13px;
+  border:1px dashed var(--line);border-radius:11px;background:var(--chatbg);
+}
+@media (max-width:720px){
+  .jar-trace-groups{grid-template-columns:1fr}
+  .jar-trace-group + .jar-trace-group{padding-left:0;border-left:none;padding-top:14px;border-top:1.5px dashed var(--line)}
+}
+.jar-log{
+  background:var(--chatbg);border:1px solid var(--line);border-radius:12px;
+  padding:10px 13px;display:flex;flex-direction:column;gap:4px;
+  border-left:3px solid var(--whale);
+  box-shadow:0 1px 4px rgba(0,0,0,.025);
+}
+.jar-log.feed{border-left-color:var(--accent)}
+.jar-log-head{display:flex;align-items:center;gap:7px;font-size:12px}
+.jar-log-who{font-weight:600;color:var(--whale)}
+.jar-log.feed .jar-log-who{color:var(--accent)}
+.jar-log-time{margin-left:auto;font-size:11px;color:var(--muted-soft);font-variant-numeric:tabular-nums}
+.jar-log-txt{font-size:13px;color:var(--text);line-height:1.6;white-space:pre-wrap;word-break:break-word}
+.jar-log-sub{font-size:11.5px;color:var(--muted-soft)}
+
+/* 2. SVG 灵魂涂鸦板 & 拍立得卡片墙（深夜模式画纸保持柔暖浅米，保证线稿清晰） */
+.doodle-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(216px,1fr));gap:14px}
+.polaroid{
+  position:relative;background:var(--card-bg);border:1px solid var(--line);
+  border-radius:14px;padding:10px 10px 12px;
+  box-shadow:0 3px 14px rgba(0,0,0,.05);
+  display:flex;flex-direction:column;gap:8px;
+  transition:transform .18s,border-color .18s,box-shadow .18s;
+}
+.polaroid.hl{border-color:var(--accent);box-shadow:0 0 0 3px rgba(229,141,101,.22)}
+.polaroid:hover{transform:translateY(-2px)}
+.polaroid-paper{
+  position:relative;aspect-ratio:1/1;border-radius:9px;overflow:hidden;
+  background:#FFFDF8;border:1px solid rgba(180,164,146,.28);
+  display:flex;align-items:center;justify-content:center;cursor:zoom-in;
+}
+[data-tod="night"] .polaroid-paper{
+  background:#E3DCD2;border-color:rgba(255,255,255,.12);
+}
+.polaroid-paper img{width:100%;height:100%;object-fit:contain;display:block}
+.polaroid-del{
+  position:absolute;top:6px;right:6px;width:22px;height:22px;border-radius:7px;
+  background:rgba(40,46,56,.58);color:#fff;font-size:13px;
+  display:flex;align-items:center;justify-content:center;
+  opacity:0;transition:opacity .15s,background .15s;
+}
+.polaroid:hover .polaroid-del{opacity:1}
+.polaroid-del:hover{background:#D45B4B}
+.polaroid-foot{display:flex;flex-direction:column;gap:5px;padding:0 2px}
+.polaroid-head{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.polaroid-title{font-size:13.5px;font-weight:600;color:var(--text)}
+.polaroid-time{margin-left:auto;font-size:11px;color:var(--muted-soft);font-variant-numeric:tabular-nums}
+.polaroid-cap{font-size:12px;color:var(--muted);line-height:1.5;white-space:pre-wrap;word-break:break-word}
+.scratch-bar{
+  width:100%;padding:6px 10px;border-radius:8px;font-size:12px;font-weight:500;
+  color:var(--whale-ink);text-align:center;
+  background:repeating-linear-gradient(-45deg,var(--foam),var(--foam) 6px,var(--foam-2) 6px,var(--foam-2) 12px);
+  border:1px dashed rgba(91,137,181,.45);
+  transition:filter .15s,transform .12s;
+}
+.scratch-bar:hover{filter:brightness(.97)}
+.scratch-bar:active{transform:scale(.98)}
+.guess-list{display:flex;flex-direction:column;gap:4px;margin-top:2px}
+.guess-item{
+  font-size:11.5px;color:var(--muted);background:var(--warm-soft);
+  padding:4px 8px;border-radius:7px;line-height:1.45;
+}
+.guess-form{display:flex;gap:5px;margin-top:3px}
+.guess-form input{
+  flex:1;min-width:0;border:1px solid var(--line);border-radius:8px;
+  padding:4px 8px;background:var(--chatbg);color:var(--text);font:12px/1.4 inherit;outline:none;
+}
+.guess-form input:focus{border-color:rgba(91,137,181,.52)}
+.guess-form button{
+  padding:4px 9px;border-radius:8px;font-size:11.5px;background:var(--warm-soft);
+  color:var(--text);border:1px solid var(--line);
+}
+.guess-form button:hover{background:var(--side-on)}
+
+/* 聊天流里的涂鸦拍立得小卡片 */
+.doodle-bubble{
+  padding:8px 8px 9px!important;width:196px;
+  display:flex;flex-direction:column;gap:7px;
+}
+.doodle-bubble .polaroid-paper{width:178px;height:178px;cursor:pointer}
+.doodle-bubble .db-title{font-size:12.5px;font-weight:600;color:var(--text);padding:0 2px}
+.doodle-bubble .db-cap{font-size:11.5px;color:var(--muted);padding:0 2px;line-height:1.45}
+.doodle-bubble .db-go{
+  font-size:11px;color:var(--whale);text-align:right;padding:0 2px;cursor:pointer;
+}
+.doodle-bubble .db-go:hover{text-decoration:underline}
+
+/* 3. 异步消消井字棋（暖橘小橘子 vs 海盐蓝鲸鱼尾） */
+.ttt-wrap{
+  display:grid;grid-template-columns:minmax(240px,296px) minmax(0,1fr);
+  gap:18px;align-items:start;
+}
+.ttt-board{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:9px;
+  padding:12px;border-radius:18px;background:var(--card-bg);border:1px solid var(--line);
+  box-shadow:0 3px 14px rgba(0,0,0,.04);
+}
+.ttt-cell{
+  aspect-ratio:1/1;border-radius:13px;position:relative;
+  background:var(--chatbg);border:1.5px solid var(--line);
+  display:flex;align-items:center;justify-content:center;
+  transition:background .15s,border-color .15s,transform .15s;
+}
+.ttt-cell.clickable{cursor:pointer}
+.ttt-cell.clickable:hover{background:var(--warm-soft);border-color:rgba(229,141,101,.48);transform:scale(1.02)}
+.ttt-cell.disabled{cursor:default}
+.ttt-cell.win-user{background:rgba(229,141,101,.16);border-color:var(--accent);box-shadow:0 0 0 2px rgba(229,141,101,.22)}
+.ttt-cell.win-agent{background:rgba(91,137,181,.18);border-color:var(--whale);box-shadow:0 0 0 2px rgba(91,137,181,.24)}
+.ttt-piece{width:42px;height:42px;display:flex;align-items:center;justify-content:center;position:relative}
+.ttt-piece svg{width:36px;height:36px;display:block}
+.ttt-piece.user{color:var(--accent)}
+.ttt-piece.agent{color:var(--whale)}
+.ttt-piece.vanish{
+  opacity:.45;border:1.5px dashed currentColor;border-radius:50%;
+  animation:tttWobble 2s ease-in-out infinite;
+}
+.ttt-vanish-tag{
+  position:absolute;bottom:3px;left:50%;transform:translateX(-50%);
+  font-size:9.5px;color:var(--muted-soft);white-space:nowrap;pointer-events:none;
+}
+@keyframes tttWobble{
+  0%,100%{transform:rotate(0deg) scale(.96)}
+  25%{transform:rotate(-5deg) scale(1)}
+  75%{transform:rotate(5deg) scale(1)}
+}
+@media (prefers-reduced-motion: reduce){
+  .ttt-piece.vanish{animation:none}
+}
+
+.ttt-side{display:flex;flex-direction:column;gap:12px}
+.ttt-score{
+  background:var(--card-bg);border:1px solid var(--line);border-radius:14px;
+  padding:13px 15px;display:flex;flex-direction:column;gap:8px;
+}
+.ttt-score-row{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.ttt-status{font-size:13.5px;font-weight:600;color:var(--text)}
+.ttt-tally{
+  display:inline-flex;align-items:center;gap:6px;font-size:12px;color:var(--muted);
+  font-variant-numeric:tabular-nums;
+}
+.ttt-tally .tu{color:var(--accent);font-weight:600}
+.ttt-tally .ta{color:var(--whale);font-weight:600}
+.ttt-rule{font-size:11.5px;color:var(--muted-soft);line-height:1.55}
+
+.ttt-bubble-note{
+  background:var(--foam);border:1px solid var(--bubble-yb-bd);border-radius:12px;
+  padding:10px 13px;font-size:12.8px;color:var(--text);line-height:1.6;
+}
+.ttt-bubble-note .tbn-who{font-size:11.5px;font-weight:600;color:var(--whale);margin-bottom:3px}
+.ttt-actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+
+@media (max-width: 720px){
+  .jar-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .ttt-wrap{grid-template-columns:1fr}
+  .ttt-board{max-width:296px;margin:0 auto;width:100%}
+}

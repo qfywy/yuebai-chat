@@ -1,0 +1,81 @@
+{
+  "id": "fish-notebook",
+  "name": "月白的手账本",
+  "version": "2.0.0",
+  "description": "月白自己主导的手账本 + 零碎小本本 + 页角互贴纸条。写手账启用独立无卡 Flash 副会话并把成品交回给她，主聊天零缓存破坏。",
+  "entry": "index.mjs",
+  "enabled": true,
+  "friendSelectable": false,
+  "hooks": [
+    "beforePrompt",
+    "onAction",
+    "dispose"
+  ],
+  "panel": "public/panel.js",
+  "settings": {
+    "defaults": {
+      "catchupMode": "remind",
+      "maxJotsPerDay": 3,
+      "avoidPeak": false,
+      "minChars": 400,
+      "minTurns": 6,
+      "lookbackDays": 3
+    },
+    "groups": [
+      {
+        "title": "关机错过补救 & 高峰期",
+        "hint": "默认 remind：昨晚提前关机没来得及写时，次日聊天唤醒只轻轻提醒她一次，由她自己决定补不补。",
+        "keys": [
+          "catchupMode",
+          "lookbackDays",
+          "avoidPeak"
+        ]
+      },
+      {
+        "title": "小本本限额与提醒门槛",
+        "hint": "小本本（jot）与正式手账分表存储；低于提醒门槛的冷清日子不会提醒补写。",
+        "keys": [
+          "maxJotsPerDay",
+          "minChars",
+          "minTurns"
+        ]
+      }
+    ],
+    "fields": {
+      "catchupMode": {
+        "label": "关机错过补救方式",
+        "type": "select",
+        "options": [
+          [
+            "remind",
+            "唤醒轻提醒她自己补写（默认）"
+          ],
+          [
+            "auto",
+            "开机自动静默补写并同步给她"
+          ],
+          [
+            "off",
+            "关闭补写机制"
+          ]
+        ]
+      },
+      "lookbackDays": {
+        "label": "往回查缺天数"
+      },
+      "avoidPeak": {
+        "label": "避开 DSH 高峰期（默认关=照常执行）",
+        "type": "bool"
+      },
+      "maxJotsPerDay": {
+        "label": "小本本每日上限（条）"
+      },
+      "minChars": {
+        "label": "补写门槛：最少私聊字数"
+      },
+      "minTurns": {
+        "label": "补写门槛：最少往返轮数"
+      }
+    }
+  }
+}

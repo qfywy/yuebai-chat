@@ -1,0 +1,14 @@
+{
+  "name": "yuebai-presets",
+  "version": "0.2.0-r4",
+  "description": "月白chat 的 DSH agent preset bundle：把角色卡构建出的 preset 插入 dsh（DSH 0.1.7+ 的 preset 机制），并携带工具白名单守卫",
+  "type": "module",
+  "license": "LicenseRef-MITNC-1.0",
+  "dsh": {
+    "bundle": {
+      "patch": [
+        "./presets/yuebai-chat.patch.yml"
+      ]
+    }
+  }
+}
