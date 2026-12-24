@@ -7,6 +7,8 @@ const mainEl = document.getElementById('main');
 const navList = document.getElementById('nav-list');
 const navFoot = document.getElementById('nav-foot');
 const bridgeDot = document.getElementById('bridge-dot');
+const backChatLink = document.querySelector('.back-chat');
+const WAIT_FLAG_KEY = 'yuebai-ob-waiting';
 
 const api = {
   async get(path) {
@@ -122,8 +124,31 @@ const groupOf = (p) => p.navGroup || NAV_GROUP_OF[p.id] || '其他面板';
     }
   });
 
+  syncBackLink();
   refreshBridgeDot();
   setInterval(refreshBridgeDot, 5000);
+}
+
+async function syncBackLink() {
+  if (!backChatLink) return;
+  let waiting = false;
+  try { waiting = sessionStorage.getItem(WAIT_FLAG_KEY) === '1'; } catch {}
+  if (!waiting) return;
+  const label = backChatLink.querySelector('span');
+  try {
+    const st = await api.get('/api/onboarding/status');
+    if (st?.dsh?.ready) {
+      try { sessionStorage.removeItem(WAIT_FLAG_KEY); } catch {}
+      backChatLink.href = '/';
+      if (label) label.textContent = '回到聊天';
+    } else {
+      backChatLink.href = '/onboarding.html';
+      if (label) label.textContent = '回到等待页';
+    }
+  } catch {
+    backChatLink.href = '/onboarding.html';
+    if (label) label.textContent = '回到等待页';
+  }
 }
 
 async function show(panel, { updateHash = true } = {}) {

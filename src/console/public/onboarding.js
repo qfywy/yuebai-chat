@@ -4,6 +4,7 @@
 // - 与后端 /api/onboarding/{status,templates,polish,init} 对齐
 
 const DRAFT_KEY = 'yuebai-onboarding-draft-v1';
+const WAIT_FLAG_KEY = 'yuebai-ob-waiting';
 const TOD_KEY = 'yuebai-tod';
 const POLL_MS = 2000;
 const TIMEOUT_HINT_MS = 20000;
@@ -802,6 +803,7 @@ async function pollOnce(fallbackName = '') {
 }
 
 function enterAct2(initialStatus = null, roleName = '') {
+  try { sessionStorage.setItem(WAIT_FLAG_KEY, '1'); } catch {}
   document.body.classList.add('is-waiting');
   act1El.hidden = true;
   act2El.hidden = false;
@@ -815,6 +817,7 @@ function enterAct2(initialStatus = null, roleName = '') {
 }
 
 function returnToAct1() {
+  try { sessionStorage.removeItem(WAIT_FLAG_KEY); } catch {}
   stopPolling();
   submitting = false;
   btnSubmit.disabled = false;
@@ -830,8 +833,16 @@ btnCheckNow.addEventListener('click', () => {
   pollOnce();
 });
 btnBackEdit.addEventListener('click', returnToAct1);
-btnEnterChat.addEventListener('click', () => { stopPolling(); location.replace('/'); });
-btnEnterAnyway.addEventListener('click', () => { stopPolling(); location.replace('/'); });
+btnEnterChat.addEventListener('click', () => {
+  try { sessionStorage.removeItem(WAIT_FLAG_KEY); } catch {}
+  stopPolling();
+  location.replace('/');
+});
+btnEnterAnyway.addEventListener('click', () => {
+  try { sessionStorage.removeItem(WAIT_FLAG_KEY); } catch {}
+  stopPolling();
+  location.replace('/');
+});
 window.addEventListener('beforeunload', stopPolling);
 
 /* ── 虚化信息卡看全背景 ── */
