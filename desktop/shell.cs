@@ -433,7 +433,8 @@ public class Shell : Form
         Size = startWin == "compact" ? new Size(1020, 700) : new Size(1240, 840);
         MinimumSize = new Size(900, 640);
         StartPosition = FormStartPosition.CenterScreen;
-        WindowState = startWin == "maximized" ? FormWindowState.Maximized : FormWindowState.Normal;
+        // 构造函数里保持 Normal：等 OnShown 拿到 WorkingArea 并设好 MaximizedBounds 再最大化，避免盖住任务栏。
+        WindowState = FormWindowState.Normal;
         BackColor = Color.FromArgb(252, 248, 242);
         Padding = Padding.Empty;
         DoubleBuffered = true;
@@ -884,7 +885,8 @@ public class Shell : Form
         if (startWin == "maximized")
         {
             Rectangle wa = Screen.FromControl(this).WorkingArea;
-            MaximizedBounds = new Rectangle(0, 0, wa.Width, wa.Height);
+            MaximizedBounds = new Rectangle(wa.Left, wa.Top, wa.Width, wa.Height);
+            if (WindowState == FormWindowState.Maximized) WindowState = FormWindowState.Normal;
             WindowState = FormWindowState.Maximized;
         }
         else
@@ -1032,7 +1034,6 @@ public class Shell : Form
             };
             web.CoreWebView2.Navigate(PageUrl);
 
-            ApplyStartWindowState();
             Activate();
             BringToFront();
         }
