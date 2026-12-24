@@ -429,10 +429,11 @@ public class Shell : Form
         SyncAutoStart();
         SetupTray();
         FormBorderStyle = FormBorderStyle.None;
-        Size = new Size(1240, 840);
+        string startWin = ReadDesktopString("startWindow", "maximized");
+        Size = startWin == "compact" ? new Size(1020, 700) : new Size(1240, 840);
         MinimumSize = new Size(900, 640);
         StartPosition = FormStartPosition.CenterScreen;
-        WindowState = FormWindowState.Normal;
+        WindowState = startWin == "maximized" ? FormWindowState.Maximized : FormWindowState.Normal;
         BackColor = Color.FromArgb(252, 248, 242);
         Padding = Padding.Empty;
         DoubleBuffered = true;
@@ -480,6 +481,24 @@ public class Shell : Form
             Match m = Regex.Match(text, "\"" + key + "\"\\s*:\\s*(true|false)");
             if (!m.Success) return fallback;
             return m.Groups[1].Value == "true";
+        }
+        catch
+        {
+            return fallback;
+        }
+    }
+
+    private string ReadDesktopString(string key, string fallback)
+    {
+        try
+        {
+            string file = Path.Combine(root, "config.json");
+            if (!File.Exists(file)) return fallback;
+            string text = File.ReadAllText(file);
+            Match m = Regex.Match(text, "\"" + key + "\"\\s*:\\s*\"([^\"]*)\"");
+            if (!m.Success) return fallback;
+            string val = m.Groups[1].Value.Trim();
+            return string.IsNullOrEmpty(val) ? fallback : val;
         }
         catch
         {

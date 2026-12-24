@@ -116,7 +116,7 @@ export default {
       const wake = cfg.policies?.[polName]?.wake ?? {};
       const pro = wake.proactive ?? {};
       const ob = cfg.allow?.onebot11 ?? {};
-      const desktop = { closeToTray: true, notifications: true, autoStart: false, ...(cfg.desktop ?? {}) };
+      const desktop = { closeToTray: true, notifications: true, autoStart: false, startWindow: 'maximized', ...(cfg.desktop ?? {}) };
       const room = hasRoom ? cfg.rooms.main : {};
       // 与 src/tea-room.js 的 defaultRoomSpec 保持一致
       const rest = {
@@ -158,7 +158,15 @@ export default {
 
       body.innerHTML = [
         sec('通用设置', '桌面窗口、托盘和通知（只在桌面版 yuebai-chat.exe 里生效）', [
-          acc('desktop', '窗口与提醒', '关闭到托盘、新消息通知、开机自启', openSet, `
+          acc('desktop', '窗口与提醒', '启动窗口大小、关闭到托盘、新消息通知、开机自启', openSet, `
+            <div class="field wide"><label>打开时的窗口大小</label>
+              <select id="f-desk-window">
+                <option value="maximized"${desktop.startWindow === 'maximized' || !['normal', 'compact'].includes(desktop.startWindow) ? ' selected' : ''}>最大化（默认，推荐）</option>
+                <option value="normal"${desktop.startWindow === 'normal' ? ' selected' : ''}>标准窗口（1240 × 840）</option>
+                <option value="compact"${desktop.startWindow === 'compact' ? ' selected' : ''}>小巧窗口（1020 × 700）</option>
+              </select>
+              <div class="acc-note">下次打开桌面版 yuebai-chat.exe 时生效；运行期间随时可用右上角按钮放大/还原。</div>
+            </div>
             <div class="field wide"><label>关闭窗口时</label>
               ${onOff('f-desk-tray', desktop.closeToTray)}
               <div class="acc-note">开：点关闭按钮只是把窗口缩到托盘，后台继续收消息，双击托盘图标回来；关：直接退出窗口。</div>
@@ -485,6 +493,7 @@ export default {
           closeToTray: raw('#f-desk-tray') === 'true',
           notifications: raw('#f-desk-notice') === 'true',
           autoStart: raw('#f-desk-autostart') === 'true',
+          startWindow: raw('#f-desk-window') || 'maximized',
         },
       };
 
