@@ -878,10 +878,25 @@ public class Shell : Form
         base.WndProc(ref m);
     }
 
+    private void ApplyStartWindowState()
+    {
+        string startWin = ReadDesktopString("startWindow", "maximized");
+        if (startWin == "maximized")
+        {
+            Rectangle wa = Screen.FromControl(this).WorkingArea;
+            MaximizedBounds = new Rectangle(0, 0, wa.Width, wa.Height);
+            WindowState = FormWindowState.Maximized;
+        }
+        else
+        {
+            WindowState = FormWindowState.Normal;
+        }
+    }
+
     protected override void OnShown(EventArgs e)
     {
         base.OnShown(e);
-        WindowState = FormWindowState.Normal;
+        ApplyStartWindowState();
         Activate();
         BringToFront();
     }
@@ -1017,7 +1032,7 @@ public class Shell : Form
             };
             web.CoreWebView2.Navigate(PageUrl);
 
-            WindowState = FormWindowState.Normal;
+            ApplyStartWindowState();
             Activate();
             BringToFront();
         }
